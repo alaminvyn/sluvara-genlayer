@@ -1,0 +1,174 @@
+{
+  "runStatus": "paused",
+  "chainId": 61999,
+  "address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+  "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+  "checkedAt": "2026-12-01T16:54:02.736Z",
+  "codeSha256": "788ba84c40089f7f53984949d68ce25264010aef482f27a6981ff3d265951530",
+  "principalWei": "10000000000000",
+  "confirmedDeliveryWei": "0",
+  "contractBalance": "0x9184e72a000",
+  "recipientBalance": "0xe8d4a51000",
+  "fundingObserved": {
+    "before": {
+      "startedAt": "2026-12-01T16:47:03.328Z",
+      "observedAt": "2026-12-01T16:47:03.681Z",
+      "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "contractWei": "0x0",
+      "recipientWei": "0xe8d4a51000",
+      "recipientNonce": "0x0",
+      "recipientCode": "0x",
+      "contractHistory": [
+        {
+          "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+          "status": "FINALIZED",
+          "type": 1,
+          "value": "0",
+          "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+          "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+          "triggered_by": null
+        }
+      ],
+      "recipientHistory": [
+        {
+          "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+          "status": "FINALIZED",
+          "type": 0,
+          "value": "1000000000000",
+          "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+          "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+        }
+      ]
+    },
+    "after": {
+      "startedAt": "2026-12-01T16:47:49.283Z",
+      "observedAt": "2026-12-01T16:47:49.628Z",
+      "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "contractWei": "0x9184e72a000",
+      "recipientWei": "0xe8d4a51000",
+      "recipientNonce": "0x0",
+      "recipientCode": "0x",
+      "contractHistory": [
+        {
+          "hash": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+          "status": "FINALIZED",
+          "type": 2,
+          "value": "10000000000000",
+          "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+          "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+          "triggered_by": null
+        },
+        {
+          "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+          "status": "FINALIZED",
+          "type": 1,
+          "value": "0",
+          "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+          "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+          "triggered_by": null
+        }
+      ],
+      "recipientHistory": [
+        {
+          "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+          "status": "FINALIZED",
+          "type": 0,
+          "value": "1000000000000",
+          "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+          "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+        }
+      ]
+    }
+  },
+  "finalState": {
+    "available": 0,
+    "ceiling": 0,
+    "committed": 0,
+    "evidence_stage": "LOCKED",
+    "excess": 0,
+    "expires_at": 1796230081,
+    "funded": true,
+    "generation": 1,
+    "last_cutoff": 1776729599,
+    "native_balance": 10000000000000,
+    "principal": 10000000000000,
+    "restriction": "",
+    "review_required": false,
+    "stage": "LOCKED"
+  },
+  "decisions": {
+    "apr20": {
+      "cutoff": 1776729599,
+      "digest": "82932f04e33e576168156a5ee87a73e9fb85796b0a5433a473568c77a03a4f2e",
+      "findings": {
+        "bridge": [
+          "deficit",
+          "bridge-gap"
+        ],
+        "market": [
+          "restricted",
+          "weth-measures"
+        ],
+        "scope": [
+          "matched",
+          ""
+        ]
+      },
+      "generation": 1,
+      "incident": "kelp-rseth-2026-04-18",
+      "key": "apr20",
+      "kind": "evidence",
+      "outcome": "LOCKED",
+      "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+      "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+    },
+    "may14": null
+  },
+  "transactions": [
+    {
+      "id": "deploy",
+      "parent": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+      "principalWei": "0",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74921185500017371",
+      "netFeeWei": "78814500001058",
+      "consensus": "ACCEPTED"
+    },
+    {
+      "id": "fund",
+      "parent": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+      "principalWei": "10000000000000",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74921370750017135",
+      "netFeeWei": "78629250001294",
+      "consensus": "ACCEPTED"
+    },
+    {
+      "id": "locked",
+      "parent": "0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4",
+      "principalWei": "0",
+      "protocolDepositWei": "100000000000021017",
+      "refundWei": "99920597500020194",
+      "netFeeWei": "79402500000823",
+      "consensus": "ACCEPTED"
+    },
+    {
+      "id": "limited",
+      "parent": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
+      "principalWei": "0",
+      "protocolDepositWei": "100000000000021017",
+      "refundWei": "99841881250019669",
+      "netFeeWei": "158118750001348",
+      "consensus": "UNDETERMINED"
+    }
+  ],
+  "correctedFacilityDepositWei": "350000000000078892",
+  "priorFacilityDepositWei": "325000000000076304",
+  "aggregateDepositWei": "675000000000155196",
+  "remainingApprovedDepositWei": "524999999999844804",
+  "correctedFacilityNetProtocolFeeWei": "394965000004523"
+}

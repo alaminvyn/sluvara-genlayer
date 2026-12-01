@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-12-01T16:52:52.826Z",
+  "address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+  "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+  "codeSha256": "788ba84c40089f7f53984949d68ce25264010aef482f27a6981ff3d265951530",
+  "state": {
+    "available": 0,
+    "ceiling": 0,
+    "committed": 0,
+    "evidence_stage": "LOCKED",
+    "excess": 0,
+    "expires_at": 1796230081,
+    "funded": true,
+    "generation": 1,
+    "last_cutoff": 1776729599,
+    "native_balance": 10000000000000,
+    "principal": 10000000000000,
+    "restriction": "",
+    "review_required": false,
+    "stage": "LOCKED"
+  },
+  "April": {
+    "cutoff": 1776729599,
+    "digest": "82932f04e33e576168156a5ee87a73e9fb85796b0a5433a473568c77a03a4f2e",
+    "findings": {
+      "bridge": [
+        "deficit",
+        "bridge-gap"
+      ],
+      "market": [
+        "restricted",
+        "weth-measures"
+      ],
+      "scope": [
+        "matched",
+        ""
+      ]
+    },
+    "generation": 1,
+    "incident": "kelp-rseth-2026-04-18",
+    "key": "apr20",
+    "kind": "evidence",
+    "outcome": "LOCKED",
+    "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+    "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+  },
+  "May": {},
+  "contractBalance": "0x9184e72a000",
+  "recipientBalance": "0xe8d4a51000",
+  "mayReceipt": {
+    "tx": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
+    "status": "FINALIZED",
+    "execution": "FINISHED_WITH_RETURN",
+    "latestDecision": {
+      "status": "UNDETERMINED",
+      "decisionId": 1,
+      "appealDeadline": 1796143866,
+      "materializedAt": 1796143836
+    },
+    "fee": "100000000000021017"
+  },
+  "history": [
+    {
+      "hash": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
+      "status": "FINALIZED",
+      "type": 2,
+      "value": "0"
+    },
+    {
+      "hash": "0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4",
+      "status": "FINALIZED",
+      "type": 2,
+      "value": "0"
+    },
+    {
+      "hash": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+      "status": "FINALIZED",
+      "type": 2,
+      "value": "10000000000000"
+    },
+    {
+      "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+      "status": "FINALIZED",
+      "type": 1,
+      "value": "0"
+    }
+  ]
+}

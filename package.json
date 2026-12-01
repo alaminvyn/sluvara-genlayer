@@ -1,0 +1,31 @@
+{
+  "name": "sluvara-genlayer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/web/*.test.ts",
+    "genlayer": "genlayer"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@genlayer/transaction-kit": "0.1.0-rc.3",
+    "genlayer-js": "2.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "genlayer": "0.40.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}

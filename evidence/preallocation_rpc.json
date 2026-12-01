@@ -1,0 +1,25 @@
+{
+  "network": "Hosted Studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "startedAtUtc": "2026-12-01T15:41:11.253815+00:00",
+  "observedAtUtc": "2026-12-01T15:41:11.627204+00:00",
+  "contract": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+  "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+  "rawBalances": {
+    "contract": "0x3a352944000",
+    "recipient": "0x0"
+  },
+  "contractTransactions": [
+    [
+      "0x95b0349e0ff822704a7582235641f8512acada45e519bdb44c8f14ba6c15e6d6",
+      "FINALIZED"
+    ],
+    [
+      "0x07925bb9f184e4b567b4972f1530e0349740b31a5b1cad3baab2af2db68c5949",
+      "FINALIZED"
+    ]
+  ],
+  "recipientTransactions": [],
+  "recipientNonce": "0x0"
+}

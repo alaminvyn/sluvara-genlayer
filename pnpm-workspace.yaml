@@ -1,0 +1,10 @@
+allowBuilds:
+  cpu-features: false
+  esbuild: true
+  genlayer: false
+  keytar: false
+  protobufjs: false
+  ssh2: false
+overrides:
+  'genlayer@0.40.3>vitest': '4.1.12'
+  'dockerode@4.0.12>uuid': '11.1.1'

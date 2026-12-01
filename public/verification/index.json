@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "chainId": 61999,
+  "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+  "sourceRevision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+  "historicalRevision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+  "sourceSha256": "788ba84c40089f7f53984949d68ce25264010aef482f27a6981ff3d265951530",
+  "steps": [
+    {
+      "id": "deploy",
+      "title": "Deploy the recovery facility",
+      "status": "Finalized",
+      "quote": {
+        "feeWei": "75000000000018429",
+        "userWei": "0",
+        "executionWei": "75000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+      "parent": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+        "policy_version": "sluvara/recovery/2",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "state": {
+        "available": 0,
+        "ceiling": 0,
+        "committed": 0,
+        "evidence_stage": "LOCKED",
+        "excess": 0,
+        "expires_at": 0,
+        "funded": false,
+        "generation": 0,
+        "last_cutoff": 0,
+        "native_balance": 0,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LOCKED"
+      },
+      "successful": true,
+      "final": true,
+      "raw": "/verification/receipts/deploy.json",
+      "receiptSha256": "9248163ade346f9285756a8aa61a7ea5c21e9f392ebe80247862b65dbfdc24fd"
+    },
+    {
+      "id": "fund",
+      "title": "Fund 100 units · 0.00001 GEN",
+      "status": "Finalized",
+      "before": {
+        "startedAt": "2026-12-01T16:47:03.328Z",
+        "observedAt": "2026-12-01T16:47:03.681Z",
+        "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x0",
+        "recipientWei": "0xe8d4a51000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "quote": {
+        "feeWei": "75000000000018429",
+        "userWei": "10000000000000",
+        "executionWei": "75000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+      "parent": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+        "policy_version": "sluvara/recovery/2",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "state": {
+        "available": 0,
+        "ceiling": 0,
+        "committed": 0,
+        "evidence_stage": "LOCKED",
+        "excess": 0,
+        "expires_at": 0,
+        "funded": true,
+        "generation": 0,
+        "last_cutoff": 0,
+        "native_balance": 10000000000000,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LOCKED"
+      },
+      "successful": true,
+      "after": {
+        "startedAt": "2026-12-01T16:47:49.283Z",
+        "observedAt": "2026-12-01T16:47:49.628Z",
+        "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x9184e72a000",
+        "recipientWei": "0xe8d4a51000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "final": true,
+      "raw": "/verification/receipts/fund.json",
+      "receiptSha256": "d8e9d619a1b01a2c477d8421f46677ab3f127475db6ba56e1b35b11ee8ed9c57"
+    },
+    {
+      "id": "locked",
+      "title": "Review April 20 · LOCKED",
+      "status": "Finalized",
+      "quote": {
+        "feeWei": "100000000000021017",
+        "userWei": "0",
+        "executionWei": "100000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4",
+      "parent": "0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+        "policy_version": "sluvara/recovery/2",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "state": {
+        "available": 0,
+        "ceiling": 0,
+        "committed": 0,
+        "evidence_stage": "LOCKED",
+        "excess": 0,
+        "expires_at": 1796230081,
+        "funded": true,
+        "generation": 1,
+        "last_cutoff": 1776729599,
+        "native_balance": 10000000000000,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LOCKED"
+      },
+      "successful": true,
+      "decision": {
+        "cutoff": 1776729599,
+        "digest": "82932f04e33e576168156a5ee87a73e9fb85796b0a5433a473568c77a03a4f2e",
+        "findings": {
+          "bridge": [
+            "deficit",
+            "bridge-gap"
+          ],
+          "market": [
+            "restricted",
+            "weth-measures"
+          ],
+          "scope": [
+            "matched",
+            ""
+          ]
+        },
+        "generation": 1,
+        "incident": "kelp-rseth-2026-04-18",
+        "key": "apr20",
+        "kind": "evidence",
+        "outcome": "LOCKED",
+        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+      },
+      "final": true,
+      "raw": "/verification/receipts/locked.json",
+      "receiptSha256": "4b71d1267d272005ebd8d53d404c6a805a3e6ab15efb7041ab9e884a3476a7d1"
+    },
+    {
+      "id": "limited",
+      "title": "Review May 14 · LIMITED",
+      "status": "Finalized without consensus",
+      "quote": {
+        "feeWei": "100000000000021017",
+        "userWei": "0",
+        "executionWei": "100000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
+      "parent": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
+      "issue": "Consensus ended in UNDETERMINED; pause the run.",
+      "final": true,
+      "successful": false,
+      "raw": "/verification/receipts/limited.json",
+      "receiptSha256": "903f98a24a45562caa2a120f287b33107cd84da07e9d7805e2c9721726120950"
+    }
+  ],
+  "config": {
+    "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+    "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "incident": "kelp-rseth-2026-04-18",
+    "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
+    "policy_version": "sluvara/recovery/2",
+    "principal": 10000000000000,
+    "recipients": [
+      "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+    ],
+    "repository": "alaminvyn/sluvara-genlayer",
+    "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+    "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+    "ttl": 86400
+  },
+  "state": {
+    "available": 0,
+    "ceiling": 0,
+    "committed": 0,
+    "evidence_stage": "LOCKED",
+    "excess": 0,
+    "expires_at": 1796230081,
+    "funded": true,
+    "generation": 1,
+    "last_cutoff": 1776729599,
+    "native_balance": 10000000000000,
+    "principal": 10000000000000,
+    "restriction": "",
+    "review_required": false,
+    "stage": "LOCKED"
+  },
+  "capturedAt": "2026-12-01T16:49:01.997Z",
+  "checkedAt": "2026-12-01T16:54:02.736Z",
+  "runStatus": "paused"
+}
