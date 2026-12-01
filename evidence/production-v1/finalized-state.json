@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-01T16:24:32.988Z",
+  "contract": "0x1aC1637B5c7743125f67136aaD058a4C87BbE62c",
+  "state": {
+    "available": 0,
+    "ceiling": 0,
+    "committed": 0,
+    "evidence_stage": "LOCKED",
+    "excess": 0,
+    "expires_at": 0,
+    "funded": true,
+    "generation": 0,
+    "last_cutoff": 0,
+    "native_balance": 10000000000000,
+    "principal": 10000000000000,
+    "restriction": "",
+    "review_required": false,
+    "stage": "LOCKED"
+  },
+  "decision": {},
+  "eventKinds": [
+    "funding"
+  ],
+  "deployedSourceIdentical": true
+}
