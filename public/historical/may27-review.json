@@ -1,0 +1,43 @@
+{
+  "incident": "kelp-rseth-2026-04-18",
+  "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+  "cutoff": 1779926399,
+  "items": [
+    {
+      "id": "weth-advisory",
+      "kind": "market",
+      "title": "Aave governance advisory",
+      "url": "https://governance.aave.com/t/direct-to-aip-weth-unfreeze-and-ltv-restoration-across-aave-v3-instances/24878",
+      "published": 1778360981,
+      "revision": "discourse:63960:v1",
+      "body": "Aave’s May 9 governance advisory specifies restoring Ethereum Core WETH base loan-to-value from 0.00% to 80.50%. It says this recommendation “is contingent on the rsETH restoration efforts progressing as planned” and on successful use of DeFi United funds."
+    },
+    {
+      "id": "weth-payload",
+      "kind": "chain",
+      "title": "Ethereum WETH configuration and execution",
+      "url": "https://etherscan.io/tx/0xd3448cb97372f6d3ef22696638c8d3c93a9cab605b749cba81b9c0880bd46ad2",
+      "published": 1779725531,
+      "revision": "ethereum:1:25109371:0x579fd9399e688eb5e4c1f39c1e85e5662ad8decdd656d736cfdfe551414379d2",
+      "body": "The successful receipt at Ethereum block 25,109,371 records execution of Ethereum payload 437 for Aave governance proposal 482. Historical Ethereum calls to the Aave V3 Ethereum Core Pool getConfiguration(WETH) show base loan-to-value 0 bps at block 25,087,631 and 8,050 bps at block 25,173,433."
+    },
+    {
+      "id": "adapter-may25",
+      "kind": "chain",
+      "title": "Ethereum rsETH adapter transfer",
+      "url": "https://etherscan.io/tx/0x3be61d4336ea40ca2fa3aed20dc4ef672d4dfd029697a8b599661a6aff4767cb",
+      "published": 1779725531,
+      "revision": "ethereum:1:25173433:0x02a4e4cd3ed76f7d1e782bba85ccaf3dd8182d6361b11631954f185dcc31d9c3",
+      "body": "The Ethereum receipt succeeded at block 25,173,433. ERC-20 Transfer log 251 records 20,373.7201235 rsETH (20373720123500000000000 raw units) to the Kelp rsETH OFT adapter. An independent indexer corroborates the amount and recipient."
+    },
+    {
+      "id": "kelp-may13",
+      "kind": "bridge",
+      "title": "Kelp’s May 13 bridge update",
+      "url": "https://x.com/KelpDAO/status/2054642938433634660",
+      "published": 1778700024,
+      "revision": "x:2054642938433634660",
+      "body": "Kelp said “The first tranche of rsETH has been transferred” by Aave into the LayerZero OFT adapter under the coordinated restart plan. It reported that bridging had resumed."
+    }
+  ]
+}

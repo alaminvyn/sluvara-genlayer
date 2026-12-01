@@ -1,0 +1,43 @@
+{
+  "incident": "kelp-rseth-2026-04-18",
+  "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+  "cutoff": 1776729599,
+  "items": [
+    {
+      "id": "risk-notice",
+      "kind": "incident",
+      "title": "Aave Guardian containment notice",
+      "url": "https://governance.aave.com/t/rseth-incident-2026-04-18/24481",
+      "published": 1776551082,
+      "revision": "discourse:62894:v1",
+      "body": "The Aave risk notice says freezing these markets “prevents new deposits and new borrows against rsETH as collateral”. It links an executed Ethereum rsETH reserve freeze."
+    },
+    {
+      "id": "guardian-receipt",
+      "kind": "chain",
+      "title": "Ethereum rsETH reserve receipt",
+      "url": "https://etherscan.io/tx/0xd40b8b3b5f5b0d7a5cba4b0d49a83a174eecf27d20b7c9ad2bb23a867d1c7176",
+      "published": 1776539039,
+      "revision": "ethereum:1:24908723:0xc3f89f662a7a60c6efa94fcb166cb4a3c834046268cc6c86805ebd914703796c",
+      "body": "An Ethereum transaction cited in Aave’s April 18 risk notice completed successfully (receipt status 1), block 24,908,723. The notice identifies it as the Ethereum rsETH reserve freeze."
+    },
+    {
+      "id": "bridge-gap",
+      "kind": "incident",
+      "title": "April 20 incident report",
+      "url": "https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580",
+      "published": 1776715975,
+      "revision": "discourse:63146:v1",
+      "body": "LlamaRisk reports 40,373 rsETH in confirmed Ethereum adapter backing against 152,577 remote claims. The report says “no official decision by Kelp regarding loss allocation or recovery has been publicly confirmed.”"
+    },
+    {
+      "id": "weth-measures",
+      "kind": "market",
+      "title": "Ethereum Core WETH measures",
+      "url": "https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580",
+      "published": 1776715975,
+      "revision": "discourse:63146:v1",
+      "body": "The April 20 incident report says the Aave Protocol Guardian “froze WETH on Core” and other named markets at approximately 02:00 UTC on April 20. The action restricted new borrowing against WETH collateral."
+    }
+  ]
+}

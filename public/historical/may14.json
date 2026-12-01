@@ -1,0 +1,25 @@
+{
+  "incident": "kelp-rseth-2026-04-18",
+  "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+  "cutoff": 1778803199,
+  "items": [
+    {
+      "id": "kelp-may13",
+      "kind": "bridge",
+      "title": "Kelp’s May 13 bridge update",
+      "url": "https://x.com/KelpDAO/status/2054642938433634660",
+      "published": 1778700024,
+      "revision": "x:2054642938433634660",
+      "body": "Kelp said “The first tranche of rsETH has been transferred” by Aave into the LayerZero OFT adapter under the coordinated restart plan. It reported that bridging had resumed."
+    },
+    {
+      "id": "adapter-may13",
+      "kind": "chain",
+      "title": "Ethereum rsETH adapter transfer",
+      "url": "https://etherscan.io/tx/0xd6b29a3abb883869e70c51c30f5259b0ed3e930cd6c8507377abaab00e692474",
+      "published": 1778692415,
+      "revision": "ethereum:1:25087631:0x0b4be4422f3e0ff77bb51cf7f529e944046f09a7ac27367ff41868b1b13d2685",
+      "body": "The Ethereum receipt succeeded at block 25,087,631. ERC-20 Transfer log 612 shows 25,000 rsETH (25000000000000000000000 raw units) from Aave’s Recovery Guardian to the Kelp rsETH OFT adapter."
+    }
+  ]
+}

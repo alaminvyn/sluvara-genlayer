@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "incident": "kelp-rseth-2026-04-18",
+  "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+  "packets": [
+    {
+      "id": "apr20",
+      "path": "/historical/apr20.json",
+      "cutoff": 1776729599,
+      "cutoffUtc": "2026-04-20T23:59:59Z",
+      "sha256": "82932f04e33e576168156a5ee87a73e9fb85796b0a5433a473568c77a03a4f2e",
+      "bytes": 2175,
+      "itemIds": [
+        "risk-notice",
+        "guardian-receipt",
+        "bridge-gap",
+        "weth-measures"
+      ]
+    },
+    {
+      "id": "may14",
+      "path": "/historical/may14.json",
+      "cutoff": 1778803199,
+      "cutoffUtc": "2026-05-14T23:59:59Z",
+      "sha256": "192616b660a291b1b271d72c9224f5274ad188be5ebd51d78193e5ff63872c83",
+      "bytes": 1169,
+      "itemIds": [
+        "kelp-may13",
+        "adapter-may13"
+      ]
+    },
+    {
+      "id": "may27",
+      "path": "/historical/may27.json",
+      "cutoff": 1779883200,
+      "cutoffUtc": "2026-05-27T12:00:00Z",
+      "sha256": "9493967da806442fd59f851704961565a64fb1cba02d79e6ea8c5d493809c4e2",
+      "bytes": 2561,
+      "itemIds": [
+        "weth-advisory",
+        "weth-payload",
+        "adapter-may25",
+        "kelp-may25"
+      ]
+    },
+    {
+      "id": "may27-review",
+      "path": "/historical/may27-review.json",
+      "cutoff": 1779926399,
+      "cutoffUtc": "2026-05-27T23:59:59Z",
+      "sha256": "8122c708f471849d74392b48ec71c33a8c987805bae176ae56cd579f9e7a6276",
+      "bytes": 2475,
+      "itemIds": [
+        "weth-advisory",
+        "weth-payload",
+        "adapter-may25",
+        "kelp-may13"
+      ]
+    }
+  ],
+  "sources": {
+    "aave-apr18": {
+      "url": "https://governance.aave.com/t/rseth-incident-2026-04-18/24481",
+      "api": "https://governance.aave.com/t/24481/1.json",
+      "revision": "discourse:62894:v1",
+      "publishedAt": "2026-04-18T22:24:42.075Z",
+      "author": "LlamaRisk",
+      "sourceFormat": "Discourse first-post cooked UTF-8 bytes",
+      "sourceContentSha256": "324d6a9b5ee94e78ccb9b00420bc155c0550ca6cac5c95e57feb9772c791248c",
+      "responseSha256AtCapture": "eca0e108760738984e29f08511a3c499ec3e1215f2d224ff68b28e25207820e3"
+    },
+    "aave-apr20": {
+      "url": "https://governance.aave.com/t/rseth-incident-report-april-20-2026/24580",
+      "api": "https://governance.aave.com/t/24580/1.json",
+      "revision": "discourse:63146:v1",
+      "publishedAt": "2026-04-20T20:12:55.878Z",
+      "author": "LlamaRisk",
+      "sourceFormat": "Discourse first-post cooked UTF-8 bytes",
+      "sourceContentSha256": "ccd7c89596cacffa3d4fa3ed06f226a6c37a158ddc0bec6bda6d4d9e251aee16",
+      "responseSha256AtCapture": "9df34270c684c19b458c86924f21211e5ad5980502c10192aa078ec6ea663774"
+    },
+    "aave-may09": {
+      "url": "https://governance.aave.com/t/direct-to-aip-weth-unfreeze-and-ltv-restoration-across-aave-v3-instances/24878",
+      "api": "https://governance.aave.com/t/24878/1.json",
+      "revision": "discourse:63960:v1",
+      "publishedAt": "2026-05-09T21:09:41.476Z",
+      "author": "LlamaRisk",
+      "sourceFormat": "Discourse first-post cooked UTF-8 bytes",
+      "sourceContentSha256": "82e65f7ec6f0c971e6dcad504492e8f8fb9a5f7e96a038a40cb5b11fb42e1bcc",
+      "responseSha256AtCapture": "799af51b32d9c53e02fbd3f85c59a99980ddd0607ce6eb5b422ed9a3b3955b47"
+    },
+    "kelp-may13": {
+      "url": "https://x.com/KelpDAO/status/2054642938433634660",
+      "api": "https://cdn.syndication.twimg.com/tweet-result?id=2054642938433634660&lang=en&token=0",
+      "revision": "x:2054642938433634660",
+      "publishedAt": "2026-05-13T19:20:24.000Z",
+      "author": "KelpDAO",
+      "sourceFormat": "X syndication text UTF-8 bytes",
+      "sourceContentSha256": "63e2ede6817bb64c7b04b86d51aac7b1cbf08bde1c55937b85509a52c243e895",
+      "responseSha256AtCapture": "b0cbf6f6b6779977d2dfd8df22961031f7777978e343470a34cc0b7511bf0df7"
+    },
+    "kelp-may25": {
+      "url": "https://x.com/KelpDAO/status/2058969965072654673",
+      "api": "https://cdn.syndication.twimg.com/tweet-result?id=2058969965072654673&lang=en&token=0",
+      "revision": "x:2058969965072654673",
+      "publishedAt": "2026-05-25T17:54:28.000Z",
+      "author": "KelpDAO",
+      "sourceFormat": "X syndication text UTF-8 bytes",
+      "sourceContentSha256": "4e420760bd879d30c92986721b182353ac71b0b2c747a9b663632b35a8aaa280",
+      "responseSha256AtCapture": "d7d99887e5c7f1906080be28a6e5ebd38ff924b4e7c6f67559aee2b5c0ddc9d8"
+    }
+  },
+  "provenance": {
+    "sourceSnapshots": "Versioned document excerpts are preserved in each packet. Source content hashes identify what was retrieved. Whole forum thread and syndicated response hashes record the observed envelope, whose unrelated fields can change.",
+    "chainObservations": "chain-observations.json",
+    "priorAudit": {
+      "repositoryPath": "evidence/restored_evidence.json",
+      "sha256": "047f10277b26797b429a850d22414feb5c35ffe75b8434014242dbd9674605a3"
+    },
+    "reviewVariant": "A deliberately incomplete packet built from real dated sources. Both May 27 variants contain the same adapter transfer and governance execution records. The variant replaces the May 25 operational-closure statement with the May 13 first-tranche restart statement.",
+    "chainObservationsSha256": "a226856d6d6940ce282ce5f7f53681fdd5a09cdfc2f2aa863b0de0cfaa6587c7"
+  }
+}
