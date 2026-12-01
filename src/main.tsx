@@ -61,7 +61,8 @@ function Footer({ archive }: { archive?: Verification }) {
 }
 
 function EvidencePill({ step, empty = 'Awaiting finalized record' }: { step?: StepRecord; empty?: string }) {
-  const label = step?.final ? (step.delivery ? 'Confirmed delivery' : step.successful ? 'Finalized' : step.status || 'Finalized rejection') : empty;
+  const label = step?.final ? (step.delivery ? 'Confirmed delivery' : step.successful ? 'Finalized'
+    : step.id === 'over-cap' ? 'Rejected · no transfer' : step.status || 'Finalized rejection') : empty;
   return <span className={`evidence-pill ${step?.final && step.successful ? 'ready' : ''}`}>{label}</span>;
 }
 
@@ -170,7 +171,8 @@ function Facility({ archive }: { archive?: Verification }) {
     if (!address) return;
     setStatus('loading');
     void import('./chain.ts').then(({ currentFacility }) => currentFacility(address)).then(result => {
-      if (archive?.config?.facility !== result.config.facility || archive.sourceRevision !== result.config.revision) throw new Error('Unexpected facility identity');
+      if (archive?.config?.facility !== result.config.facility
+        || (archive.historicalRevision ?? archive.sourceRevision) !== result.config.revision) throw new Error('Unexpected facility identity');
       setData(result); setStatus('online');
     }).catch(() => { setData(undefined); setStatus('archived'); });
   }
@@ -226,7 +228,12 @@ function ReceiptDetails({ entry }: { entry: StepRecord }) {
 }
 
 function Activity({ steps, checkedAt }: { steps: StepRecord[]; checkedAt?: string }) {
-  const current = location.hash.slice(1);
+  const [current, setCurrent] = useState(() => location.hash.slice(1));
+  useEffect(() => {
+    const update = () => setCurrent(location.hash.slice(1));
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
   useEffect(() => { if (current && steps.length) document.getElementById(current)?.scrollIntoView(); }, [current, steps.length]);
   return <main id="main" className="shell secondary-page">
     <PageIntro kicker="Activity" title="Every movement, accounted for."

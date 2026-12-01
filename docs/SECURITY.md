@@ -10,7 +10,7 @@ Pending, failed, or uncertain payments remain charged. Timeouts never restore ca
 
 ## Semantic and receipt risks
 
-The evidence packets are bounded, content-addressed, dated, and scope-checked. JSON with multiple objects, duplicate keys, or an invalid schema is rejected. Models treat the documents as data. Validators independently reproduce the decisive findings, including an alternate citation check when required. A unanimous but wrong interpretation remains possible. The fixture is a historical replay and cannot serve as a current-market risk oracle.
+The evidence packets are bounded, content-addressed, dated, and scope-checked. JSON with multiple objects, duplicate keys, or an invalid envelope is rejected. Models treat the documents as data and answer contract-assigned questions. Validators independently assess the decisive claims and confirm the exact evidence items or pairs. Even accepted consensus can misinterpret a document. The fixture covers a historical replay within its pinned scope.
 
 The financial capture uses direct RPC balance reads before and after, and stores intervening history. A parent can finalize with an unsuccessful execution or a provisional leader result that never changed state. The stored decision and separately credited SEND are mandatory in the verification path. Studio's balance endpoint returns observations of its current simulator state, so the dated before snapshots are preserved rather than reconstructed retrospectively.
 

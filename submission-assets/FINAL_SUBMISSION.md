@@ -1,6 +1,6 @@
 # Sluvara submission package
 
-**HOLD.** This package is a draft. The corrected facility finalized deployment, funding and April LOCKED. May consensus was undetermined, and the two corrected-facility deliveries remain unverified.
+**CONDITIONAL GO.** The corrected demonstration passed independent verification. Studio-only submission eligibility remains unresolved.
 
 Project name **Sluvara**
 
@@ -29,12 +29,12 @@ The replay reaches LOCKED, LIMITED, and RESTORED. A 10-unit and a 20-unit alloca
 ## Publication records
 
 - [Public source repository](https://github.com/alaminvyn/sluvara-genlayer)
-- [Pinned corrected contract source](https://github.com/alaminvyn/sluvara-genlayer/blob/e6849a78530eee9c7056812c4ccdc7b2a58e468c/contracts/sluvara.py)
-- [Corrected facility explorer](https://explorer-studio.genlayer.com/address/0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642)
-- [Finalized April LOCKED decision](https://explorer-studio.genlayer.com/tx/0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4)
-- [May review with undetermined consensus](https://explorer-studio.genlayer.com/tx/0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4)
-- [Independent reconciliation of the paused run](../public/verification/reconciliation.json)
-- Live website and production frontend revision are pending. The allocation, rejection, downgrade, and conflicting-evidence transactions were never sent.
+- [Deployed V3 source revision](https://github.com/alaminvyn/sluvara-genlayer/blob/1cb25c2e80e40778efd41fcb8748b67890f38db3/contracts/sluvara.py)
+- [Verified facility explorer](https://explorer-studio.genlayer.com/address/0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68)
+- [Finalized decisions, allocations, rejection, and downgrade](../docs/VERIFICATION.md)
+- [10-unit credited SEND](https://explorer-studio.genlayer.com/tx/0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a)
+- [20-unit credited SEND](https://explorer-studio.genlayer.com/tx/0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20)
+- [Independent balance and fee reconciliation](../public/verification/reconciliation.json)
 
 ## Network and limitations
 

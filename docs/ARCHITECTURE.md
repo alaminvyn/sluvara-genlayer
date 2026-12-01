@@ -2,8 +2,8 @@
 
 The project consists of an Intelligent Contract, a signed wallet workflow, a wallet-free React site, and an evidence archive. Independent deployments isolate incidents and reserves. The tested facility has the same wallet in the allocator and guardian roles. Deployments can select a separate guardian and one to eight fixed recipients.
 
-1. A treasury operator funds the contract once with the exact configured principal.
-2. The review method fetches a commit-pinned packet from the immutable catalog. Validators re-fetch it, compare the digest and cutoff, independently determine the tier and substantiate the decisive citations.
+1. The review method fetches a commit-pinned packet from its immutable catalog and assigns fixed identifiers to eligible evidence claims. Validators re-fetch the bytes, check the digest and cutoff, independently determine the tier and substantiate the decisive sources.
+2. The operator funds the contract once with the exact configured principal. The demonstration waits for LOCKED and LIMITED to finalize before funding. Capacity stays zero while the facility is unfunded.
 3. A request names the facility, incident, policy generation, unique request ID, allowlisted recipient, and amount. A finalized-storage view of the facility must agree with the generation and funding flag seen by the write.
 4. The contract checks the policy, cash, and cumulative cap, then reserves the amount and consumes the request ID in the same execution that schedules the finalized native message.
 5. The browser and independent capture process check the successful finalized parent, the credited SEND child, and both balance deltas. The on-chain commitment remains immutable independent of off-chain confirmation.

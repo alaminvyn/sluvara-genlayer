@@ -1,30 +1,30 @@
 {
   "schema": 1,
+  "phase": "v3-stage2",
   "chainId": 61999,
-  "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
-  "sourceRevision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+  "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
   "historicalRevision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
-  "sourceSha256": "788ba84c40089f7f53984949d68ce25264010aef482f27a6981ff3d265951530",
+  "sourceSha256": "db7590ba70c67650265bab59b29e342838fe65e1d8ed49236c2b96b07c468de4",
   "steps": [
     {
       "id": "deploy",
-      "title": "Deploy the recovery facility",
-      "status": "Finalized",
+      "title": "Deploy the unfunded facility",
+      "status": "Finalized and verified",
       "quote": {
         "feeWei": "75000000000018429",
         "userWei": "0",
         "executionWei": "75000000000000000",
         "messageWei": "0"
       },
-      "walletHash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
-      "parent": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+      "parent": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+      "walletHash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
       "config": {
         "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-        "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
         "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
         "incident": "kelp-rseth-2026-04-18",
-        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
-        "policy_version": "sluvara/recovery/2",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
         "principal": 10000000000000,
         "recipients": [
           "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
@@ -50,19 +50,175 @@
         "review_required": false,
         "stage": "LOCKED"
       },
-      "successful": true,
       "final": true,
-      "raw": "/verification/receipts/deploy.json",
-      "receiptSha256": "9248163ade346f9285756a8aa61a7ea5c21e9f392ebe80247862b65dbfdc24fd"
+      "successful": true,
+      "receiptSha256": "66d74a04a55cb6d2b0b8a1d4d5bbc78942f13f193f0438bb1b2e11d404f22d0c",
+      "raw": "/verification/receipts/deploy.json"
+    },
+    {
+      "id": "locked",
+      "title": "Review April 20 for LOCKED",
+      "status": "Finalized and verified",
+      "quote": {
+        "feeWei": "100000000000021017",
+        "userWei": "0",
+        "executionWei": "100000000000000000",
+        "messageWei": "0"
+      },
+      "parent": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+      "walletHash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+      "decision": {
+        "cutoff": 1776729599,
+        "digest": "82932f04e33e576168156a5ee87a73e9fb85796b0a5433a473568c77a03a4f2e",
+        "findings": {
+          "bridge_deficit": [
+            "supported",
+            "bridge-gap"
+          ],
+          "market_restriction": [
+            "supported",
+            "risk-notice"
+          ],
+          "scope": [
+            "matched",
+            ""
+          ]
+        },
+        "generation": 1,
+        "incident": "kelp-rseth-2026-04-18",
+        "key": "apr20",
+        "kind": "evidence",
+        "outcome": "LOCKED",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+      },
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "state": {
+        "available": 0,
+        "ceiling": 0,
+        "committed": 0,
+        "evidence_stage": "LOCKED",
+        "excess": 0,
+        "expires_at": 1796232133,
+        "funded": false,
+        "generation": 1,
+        "last_cutoff": 1776729599,
+        "native_balance": 0,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LOCKED"
+      },
+      "final": true,
+      "successful": true,
+      "decodedCall": {
+        "": "review",
+        "args": [
+          "apr20"
+        ]
+      },
+      "receiptSha256": "661d09522c0df53feb40b0f22f2fbe7d6f46a7cea78b7934f89aec9d2645921b",
+      "raw": "/verification/receipts/locked.json"
+    },
+    {
+      "id": "limited",
+      "title": "Review May 14 for LIMITED",
+      "status": "Finalized and verified",
+      "quote": {
+        "feeWei": "100000000000021017",
+        "userWei": "0",
+        "executionWei": "100000000000000000",
+        "messageWei": "0"
+      },
+      "parent": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+      "walletHash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+      "decision": {
+        "cutoff": 1778803199,
+        "digest": "192616b660a291b1b271d72c9224f5274ad188be5ebd51d78193e5ff63872c83",
+        "findings": {
+          "partial_refill": [
+            "supported",
+            "kelp-may13 + adapter-may13"
+          ],
+          "scope": [
+            "matched",
+            ""
+          ]
+        },
+        "generation": 2,
+        "incident": "kelp-rseth-2026-04-18",
+        "key": "may14",
+        "kind": "evidence",
+        "outcome": "LIMITED",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+      },
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "state": {
+        "available": 0,
+        "ceiling": 2500000000000,
+        "committed": 0,
+        "evidence_stage": "LIMITED",
+        "excess": 0,
+        "expires_at": 1796232197,
+        "funded": false,
+        "generation": 2,
+        "last_cutoff": 1778803199,
+        "native_balance": 0,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LIMITED"
+      },
+      "final": true,
+      "successful": true,
+      "decodedCall": {
+        "": "review",
+        "args": [
+          "may14"
+        ]
+      },
+      "receiptSha256": "cc6d2a956ebfa61bf0c0eee3c2229213ef8133d80d48983137d2aa6f7a217260",
+      "raw": "/verification/receipts/limited.json"
     },
     {
       "id": "fund",
       "title": "Fund 100 units · 0.00001 GEN",
       "status": "Finalized",
       "before": {
-        "startedAt": "2026-12-01T16:47:03.328Z",
-        "observedAt": "2026-12-01T16:47:03.681Z",
-        "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+        "startedAt": "2026-12-01T17:32:58.407Z",
+        "observedAt": "2026-12-01T17:32:58.731Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
         "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
         "contractWei": "0x0",
         "recipientWei": "0xe8d4a51000",
@@ -70,12 +226,30 @@
         "recipientCode": "0x",
         "contractHistory": [
           {
-            "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
             "status": "FINALIZED",
             "type": 1,
             "value": "0",
             "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-            "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
             "triggered_by": null
           }
         ],
@@ -97,15 +271,15 @@
         "executionWei": "75000000000000000",
         "messageWei": "0"
       },
-      "walletHash": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
-      "parent": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+      "walletHash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+      "parent": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
       "config": {
         "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-        "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
         "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
         "incident": "kelp-rseth-2026-04-18",
-        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
-        "policy_version": "sluvara/recovery/2",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
         "principal": 10000000000000,
         "recipients": [
           "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
@@ -115,27 +289,11 @@
         "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
         "ttl": 86400
       },
-      "state": {
-        "available": 0,
-        "ceiling": 0,
-        "committed": 0,
-        "evidence_stage": "LOCKED",
-        "excess": 0,
-        "expires_at": 0,
-        "funded": true,
-        "generation": 0,
-        "last_cutoff": 0,
-        "native_balance": 10000000000000,
-        "principal": 10000000000000,
-        "restriction": "",
-        "review_required": false,
-        "stage": "LOCKED"
-      },
       "successful": true,
       "after": {
-        "startedAt": "2026-12-01T16:47:49.283Z",
-        "observedAt": "2026-12-01T16:47:49.628Z",
-        "contract": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+        "startedAt": "2026-12-01T17:33:46.395Z",
+        "observedAt": "2026-12-01T17:33:46.731Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
         "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
         "contractWei": "0x9184e72a000",
         "recipientWei": "0xe8d4a51000",
@@ -143,21 +301,39 @@
         "recipientCode": "0x",
         "contractHistory": [
           {
-            "hash": "0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3",
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
             "status": "FINALIZED",
             "type": 2,
             "value": "10000000000000",
             "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-            "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
             "triggered_by": null
           },
           {
-            "hash": "0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2",
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
             "status": "FINALIZED",
             "type": 1,
             "value": "0",
             "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-            "to_address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
             "triggered_by": null
           }
         ],
@@ -173,29 +349,107 @@
           }
         ]
       },
+      "state": {
+        "available": 2500000000000,
+        "ceiling": 2500000000000,
+        "committed": 0,
+        "evidence_stage": "LIMITED",
+        "excess": 0,
+        "expires_at": 1796232197,
+        "funded": true,
+        "generation": 2,
+        "last_cutoff": 1778803199,
+        "native_balance": 10000000000000,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LIMITED"
+      },
       "final": true,
-      "raw": "/verification/receipts/fund.json",
-      "receiptSha256": "d8e9d619a1b01a2c477d8421f46677ab3f127475db6ba56e1b35b11ee8ed9c57"
+      "decodedCall": {
+        "": "fund"
+      },
+      "receiptSha256": "d1eef075c3e1aa83dee8ff62ca44c4ba2da1c15aea3e04a9f13130c8bc5a2213",
+      "raw": "/verification/receipts/fund.json"
     },
     {
-      "id": "locked",
-      "title": "Review April 20 · LOCKED",
+      "id": "limited-delivery",
+      "title": "Allocate 10 units · 0.000001 GEN",
       "status": "Finalized",
+      "before": {
+        "startedAt": "2026-12-01T17:33:53.982Z",
+        "observedAt": "2026-12-01T17:33:54.623Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x9184e72a000",
+        "recipientWei": "0xe8d4a51000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
       "quote": {
-        "feeWei": "100000000000021017",
+        "feeWei": "75000000000018429",
         "userWei": "0",
-        "executionWei": "100000000000000000",
+        "executionWei": "75000000000000000",
         "messageWei": "0"
       },
-      "walletHash": "0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4",
-      "parent": "0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4",
+      "walletHash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+      "parent": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
       "config": {
         "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-        "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
         "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
         "incident": "kelp-rseth-2026-04-18",
-        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
-        "policy_version": "sluvara/recovery/2",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
         "principal": 10000000000000,
         "recipients": [
           "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
@@ -205,78 +459,1437 @@
         "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
         "ttl": 86400
       },
+      "successful": true,
+      "after": {
+        "startedAt": "2026-12-01T17:34:42.846Z",
+        "observedAt": "2026-12-01T17:34:43.478Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x82f79cd9000",
+        "recipientWei": "0x1d1a94a2000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "delivery": {
+        "status": "confirmed",
+        "parent": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+        "id": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "amountWei": "1000000000000",
+        "before": {
+          "startedAt": "2026-12-01T17:33:53.982Z",
+          "observedAt": "2026-12-01T17:33:54.623Z",
+          "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "contractWei": "0x9184e72a000",
+          "recipientWei": "0xe8d4a51000",
+          "recipientNonce": "0x0",
+          "recipientCode": "0x",
+          "contractHistory": [
+            {
+              "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "10000000000000",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+              "status": "FINALIZED",
+              "type": 1,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            }
+          ],
+          "recipientHistory": [
+            {
+              "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+            }
+          ]
+        },
+        "after": {
+          "startedAt": "2026-12-01T17:34:42.846Z",
+          "observedAt": "2026-12-01T17:34:43.478Z",
+          "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "contractWei": "0x82f79cd9000",
+          "recipientWei": "0x1d1a94a2000",
+          "recipientNonce": "0x0",
+          "recipientCode": "0x",
+          "contractHistory": [
+            {
+              "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+            },
+            {
+              "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "10000000000000",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+              "status": "FINALIZED",
+              "type": 1,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            }
+          ],
+          "recipientHistory": [
+            {
+              "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+            },
+            {
+              "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+            }
+          ]
+        },
+        "send": {
+          "data": {},
+          "value": 1000000000000,
+          "type": 0,
+          "status": "FINALIZED",
+          "txExecutionResult": 0,
+          "txExecutionResultName": "NOT_VOTED",
+          "fees": null,
+          "result": null,
+          "consensus_data": null,
+          "gaslimit": 0,
+          "nonce": 0,
+          "r": null,
+          "s": null,
+          "v": null,
+          "leader_only": false,
+          "execution_mode": "NORMAL",
+          "origin_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+          "triggered_on": "finalized",
+          "triggered_transactions": [],
+          "appealed": false,
+          "timestamp_awaiting_finalization": null,
+          "appeal_failed": 0,
+          "appeal_undetermined": false,
+          "consensus_history": {
+            "current_monitoring": {
+              "PENDING": 1796146476.713221
+            },
+            "current_status_changes": [
+              "PENDING",
+              "FINALIZED"
+            ]
+          },
+          "timestamp_appeal": null,
+          "appeal_processing_time": 0,
+          "contract_snapshot": null,
+          "num_of_initial_validators": 5,
+          "rotation_count": 0,
+          "appeal_leader_timeout": false,
+          "leader_timeout_validators": null,
+          "appeal_validators_timeout": false,
+          "sim_config": {
+            "validators": [],
+            "genvm_datetime": null,
+            "genvm_executor_selector": null
+          },
+          "value_credited": true,
+          "tx_id": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+          "sender": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "initial_rotations": 0,
+          "created_timestamp": "1796146475",
+          "last_vote_timestamp": "None"
+        },
+        "receipt": {
+          "transactionHash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+          "transactionIndex": "0x0",
+          "blockHash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+          "blockNumber": "0x0",
+          "from": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "to": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "cumulativeGasUsed": "0x7a1200",
+          "gasUsed": "0x7a1200",
+          "effectiveGasPrice": "0x0",
+          "type": "0x0",
+          "contractAddress": null,
+          "logs": [],
+          "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "status": "0x1"
+        }
+      },
+      "record": {
+        "amount": 1000000000000,
+        "cumulative_committed": 1000000000000,
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "generation": 2,
+        "id": "7d4e4307347778e370790e867e3f499ec5fe936b296b234550ce69edde830788",
+        "incident": "kelp-rseth-2026-04-18",
+        "kind": "allocation",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "request": "limited-delivery",
+        "status": "COMMITTED"
+      },
       "state": {
-        "available": 0,
-        "ceiling": 0,
-        "committed": 0,
-        "evidence_stage": "LOCKED",
+        "available": 1500000000000,
+        "ceiling": 2500000000000,
+        "committed": 1000000000000,
+        "evidence_stage": "LIMITED",
         "excess": 0,
-        "expires_at": 1796230081,
+        "expires_at": 1796232197,
         "funded": true,
-        "generation": 1,
-        "last_cutoff": 1776729599,
-        "native_balance": 10000000000000,
+        "generation": 2,
+        "last_cutoff": 1778803199,
+        "native_balance": 9000000000000,
         "principal": 10000000000000,
         "restriction": "",
         "review_required": false,
-        "stage": "LOCKED"
-      },
-      "successful": true,
-      "decision": {
-        "cutoff": 1776729599,
-        "digest": "82932f04e33e576168156a5ee87a73e9fb85796b0a5433a473568c77a03a4f2e",
-        "findings": {
-          "bridge": [
-            "deficit",
-            "bridge-gap"
-          ],
-          "market": [
-            "restricted",
-            "weth-measures"
-          ],
-          "scope": [
-            "matched",
-            ""
-          ]
-        },
-        "generation": 1,
-        "incident": "kelp-rseth-2026-04-18",
-        "key": "apr20",
-        "kind": "evidence",
-        "outcome": "LOCKED",
-        "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
-        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+        "stage": "LIMITED"
       },
       "final": true,
-      "raw": "/verification/receipts/locked.json",
-      "receiptSha256": "4b71d1267d272005ebd8d53d404c6a805a3e6ab15efb7041ab9e884a3476a7d1"
+      "decodedCall": {
+        "": "allocate",
+        "args": [
+          "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+          "kelp-rseth-2026-04-18",
+          "2",
+          "limited-delivery",
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "1000000000000"
+        ]
+      },
+      "receiptSha256": "6ebfa70d5b040e84759f380089bea0c2567c5206038bb88f855a8ce649bca4c9",
+      "raw": "/verification/receipts/limited-delivery.json"
     },
     {
-      "id": "limited",
-      "title": "Review May 14 · LIMITED",
-      "status": "Finalized without consensus",
+      "id": "over-cap",
+      "title": "Test rejection of a 16-unit request",
+      "status": "Finalized rejection · no transfer",
+      "before": {
+        "startedAt": "2026-12-01T17:34:52.069Z",
+        "observedAt": "2026-12-01T17:34:52.474Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x82f79cd9000",
+        "recipientWei": "0x1d1a94a2000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "quote": {
+        "feeWei": "75000000000018429",
+        "userWei": "0",
+        "executionWei": "75000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+      "parent": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "successful": false,
+      "after": {
+        "startedAt": "2026-12-01T17:35:34.356Z",
+        "observedAt": "2026-12-01T17:35:34.953Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x82f79cd9000",
+        "recipientWei": "0x1d1a94a2000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "state": {
+        "available": 1500000000000,
+        "ceiling": 2500000000000,
+        "committed": 1000000000000,
+        "evidence_stage": "LIMITED",
+        "excess": 0,
+        "expires_at": 1796232197,
+        "funded": true,
+        "generation": 2,
+        "last_cutoff": 1778803199,
+        "native_balance": 9000000000000,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "LIMITED"
+      },
+      "final": true,
+      "decodedCall": {
+        "": "allocate",
+        "args": [
+          "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+          "kelp-rseth-2026-04-18",
+          "2",
+          "over-cap",
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "1600000000000"
+        ]
+      },
+      "receiptSha256": "8271f1c168ceb02dc672e9ac1375d1e7de189bb09750daf218b24c954dec4f84",
+      "raw": "/verification/receipts/over-cap.json"
+    },
+    {
+      "id": "restored",
+      "title": "Review May 27 · RESTORED",
+      "status": "Finalized",
       "quote": {
         "feeWei": "100000000000021017",
         "userWei": "0",
         "executionWei": "100000000000000000",
         "messageWei": "0"
       },
-      "walletHash": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
-      "parent": "0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4",
-      "issue": "Consensus ended in UNDETERMINED; pause the run.",
+      "walletHash": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+      "parent": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "successful": true,
+      "decision": {
+        "cutoff": 1779883200,
+        "digest": "9493967da806442fd59f851704961565a64fb1cba02d79e6ea8c5d493809c4e2",
+        "findings": {
+          "final_refill": [
+            "supported",
+            "kelp-may25 + adapter-may25"
+          ],
+          "restored_market": [
+            "supported",
+            "weth-advisory + weth-payload"
+          ],
+          "scope": [
+            "matched",
+            ""
+          ]
+        },
+        "generation": 3,
+        "incident": "kelp-rseth-2026-04-18",
+        "key": "may27",
+        "kind": "evidence",
+        "outcome": "RESTORED",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+      },
+      "state": {
+        "available": 9000000000000,
+        "ceiling": 10000000000000,
+        "committed": 1000000000000,
+        "evidence_stage": "RESTORED",
+        "excess": 0,
+        "expires_at": 1796232949,
+        "funded": true,
+        "generation": 3,
+        "last_cutoff": 1779883200,
+        "native_balance": 9000000000000,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "RESTORED"
+      },
       "final": true,
-      "successful": false,
-      "raw": "/verification/receipts/limited.json",
-      "receiptSha256": "903f98a24a45562caa2a120f287b33107cd84da07e9d7805e2c9721726120950"
+      "decodedCall": {
+        "": "review",
+        "args": [
+          "may27"
+        ]
+      },
+      "receiptSha256": "2e5d574bd4e1c4de934976d47f24c941160422436cb94a182098a0d82b322453",
+      "raw": "/verification/receipts/restored.json"
+    },
+    {
+      "id": "restored-delivery",
+      "title": "Allocate 20 units · 0.000002 GEN",
+      "status": "Finalized",
+      "before": {
+        "startedAt": "2026-12-01T17:38:33.727Z",
+        "observedAt": "2026-12-01T17:38:34.438Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x82f79cd9000",
+        "recipientWei": "0x1d1a94a2000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "quote": {
+        "feeWei": "75000000000018429",
+        "userWei": "0",
+        "executionWei": "75000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+      "parent": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "successful": true,
+      "after": {
+        "startedAt": "2026-12-01T17:39:23.085Z",
+        "observedAt": "2026-12-01T17:39:23.783Z",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "contractWei": "0x65dd0837000",
+        "recipientWei": "0x3a352944000",
+        "recipientNonce": "0x0",
+        "recipientCode": "0x",
+        "contractHistory": [
+          {
+            "hash": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "2000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3"
+          },
+          {
+            "hash": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "10000000000000",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+            "status": "FINALIZED",
+            "type": 2,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          },
+          {
+            "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+            "status": "FINALIZED",
+            "type": 1,
+            "value": "0",
+            "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+            "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "triggered_by": null
+          }
+        ],
+        "recipientHistory": [
+          {
+            "hash": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "2000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3"
+          },
+          {
+            "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+          },
+          {
+            "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+            "status": "FINALIZED",
+            "type": 0,
+            "value": "1000000000000",
+            "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+            "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+            "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+          }
+        ]
+      },
+      "delivery": {
+        "status": "confirmed",
+        "parent": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+        "id": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+        "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "amountWei": "2000000000000",
+        "before": {
+          "startedAt": "2026-12-01T17:38:33.727Z",
+          "observedAt": "2026-12-01T17:38:34.438Z",
+          "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "contractWei": "0x82f79cd9000",
+          "recipientWei": "0x1d1a94a2000",
+          "recipientNonce": "0x0",
+          "recipientCode": "0x",
+          "contractHistory": [
+            {
+              "hash": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+            },
+            {
+              "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "10000000000000",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+              "status": "FINALIZED",
+              "type": 1,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            }
+          ],
+          "recipientHistory": [
+            {
+              "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+            },
+            {
+              "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+            }
+          ]
+        },
+        "after": {
+          "startedAt": "2026-12-01T17:39:23.085Z",
+          "observedAt": "2026-12-01T17:39:23.783Z",
+          "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "contractWei": "0x65dd0837000",
+          "recipientWei": "0x3a352944000",
+          "recipientNonce": "0x0",
+          "recipientCode": "0x",
+          "contractHistory": [
+            {
+              "hash": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "2000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3"
+            },
+            {
+              "hash": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+            },
+            {
+              "hash": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "10000000000000",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+              "status": "FINALIZED",
+              "type": 2,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            },
+            {
+              "hash": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+              "status": "FINALIZED",
+              "type": 1,
+              "value": "0",
+              "from_address": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+              "to_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "triggered_by": null
+            }
+          ],
+          "recipientHistory": [
+            {
+              "hash": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "2000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3"
+            },
+            {
+              "hash": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e"
+            },
+            {
+              "hash": "0xf4b08ff6e1bf35d22d5df93021c5e3b5418f6518a4f49ae67049dd2325e8c22f",
+              "status": "FINALIZED",
+              "type": 0,
+              "value": "1000000000000",
+              "from_address": "0x9A54AC911047448A2edca1c13AD7C81B13782a33",
+              "to_address": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+              "triggered_by": "0x6ceea098efffffb71b60cae79ad9a19522bd147c967952600ffcdf8ecd3e615c"
+            }
+          ]
+        },
+        "send": {
+          "data": {},
+          "value": 2000000000000,
+          "type": 0,
+          "status": "FINALIZED",
+          "txExecutionResult": 0,
+          "txExecutionResultName": "NOT_VOTED",
+          "fees": null,
+          "result": null,
+          "consensus_data": null,
+          "gaslimit": 1,
+          "nonce": 1,
+          "r": null,
+          "s": null,
+          "v": null,
+          "leader_only": false,
+          "execution_mode": "NORMAL",
+          "origin_address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "triggered_by": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+          "triggered_on": "finalized",
+          "triggered_transactions": [],
+          "appealed": false,
+          "timestamp_awaiting_finalization": null,
+          "appeal_failed": 0,
+          "appeal_undetermined": false,
+          "consensus_history": {
+            "current_monitoring": {
+              "PENDING": 1796146755.579929
+            },
+            "current_status_changes": [
+              "PENDING",
+              "FINALIZED"
+            ]
+          },
+          "timestamp_appeal": null,
+          "appeal_processing_time": 0,
+          "contract_snapshot": null,
+          "num_of_initial_validators": 5,
+          "rotation_count": 0,
+          "appeal_leader_timeout": false,
+          "leader_timeout_validators": null,
+          "appeal_validators_timeout": false,
+          "sim_config": {
+            "validators": [],
+            "genvm_datetime": null,
+            "genvm_executor_selector": null
+          },
+          "value_credited": true,
+          "tx_id": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+          "sender": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "initial_rotations": 0,
+          "created_timestamp": "1796146754",
+          "last_vote_timestamp": "None"
+        },
+        "receipt": {
+          "transactionHash": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+          "transactionIndex": "0x0",
+          "blockHash": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+          "blockNumber": "0x0",
+          "from": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+          "to": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "cumulativeGasUsed": "0x7a1200",
+          "gasUsed": "0x7a1200",
+          "effectiveGasPrice": "0x0",
+          "type": "0x0",
+          "contractAddress": null,
+          "logs": [],
+          "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "status": "0x1"
+        }
+      },
+      "record": {
+        "amount": 2000000000000,
+        "cumulative_committed": 3000000000000,
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "generation": 3,
+        "id": "f031edd3b1abca471721f9ee40297a53f0f062e561084ac46326323d54d6f047",
+        "incident": "kelp-rseth-2026-04-18",
+        "kind": "allocation",
+        "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+        "request": "restored-delivery",
+        "status": "COMMITTED"
+      },
+      "state": {
+        "available": 7000000000000,
+        "ceiling": 10000000000000,
+        "committed": 3000000000000,
+        "evidence_stage": "RESTORED",
+        "excess": 0,
+        "expires_at": 1796232949,
+        "funded": true,
+        "generation": 3,
+        "last_cutoff": 1779883200,
+        "native_balance": 7000000000000,
+        "principal": 10000000000000,
+        "restriction": "",
+        "review_required": false,
+        "stage": "RESTORED"
+      },
+      "final": true,
+      "decodedCall": {
+        "": "allocate",
+        "args": [
+          "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+          "kelp-rseth-2026-04-18",
+          "3",
+          "restored-delivery",
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+          "2000000000000"
+        ]
+      },
+      "receiptSha256": "b305ed257b45bc4fcbac577d135df5995e6d7aa2db2dad8cc6577056ffb56423",
+      "raw": "/verification/receipts/restored-delivery.json"
+    },
+    {
+      "id": "downgrade",
+      "title": "Restrict ceiling to LIMITED",
+      "status": "Finalized",
+      "quote": {
+        "feeWei": "75000000000018429",
+        "userWei": "0",
+        "executionWei": "75000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0x51ce90617422bcfac753e96b638c19e0e887d9e3d5912984e65c00f7f78750c8",
+      "parent": "0x51ce90617422bcfac753e96b638c19e0e887d9e3d5912984e65c00f7f78750c8",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "successful": true,
+      "state": {
+        "available": 0,
+        "ceiling": 2500000000000,
+        "committed": 3000000000000,
+        "evidence_stage": "RESTORED",
+        "excess": 500000000000,
+        "expires_at": 1796232949,
+        "funded": true,
+        "generation": 4,
+        "last_cutoff": 1779883200,
+        "native_balance": 7000000000000,
+        "principal": 10000000000000,
+        "restriction": "LIMITED",
+        "review_required": false,
+        "stage": "LIMITED"
+      },
+      "final": true,
+      "decodedCall": {
+        "": "restrict",
+        "args": [
+          "LIMITED"
+        ]
+      },
+      "receiptSha256": "0ee1dafb15058e570369bf7c4912e45e25a566268a35fd70f8ba70f434a5ebbc",
+      "raw": "/verification/receipts/downgrade.json"
+    },
+    {
+      "id": "ambiguous",
+      "title": "Review conflicting recovery evidence",
+      "status": "Finalized",
+      "quote": {
+        "feeWei": "100000000000021017",
+        "userWei": "0",
+        "executionWei": "100000000000000000",
+        "messageWei": "0"
+      },
+      "walletHash": "0x055c9248f7ff6dfee1187555629324d3ffa8d47b6849a22bf82d57b4a574afd7",
+      "parent": "0x055c9248f7ff6dfee1187555629324d3ffa8d47b6849a22bf82d57b4a574afd7",
+      "config": {
+        "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
+        "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+        "incident": "kelp-rseth-2026-04-18",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "policy_version": "sluvara/recovery/3",
+        "principal": 10000000000000,
+        "recipients": [
+          "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
+        ],
+        "repository": "alaminvyn/sluvara-genlayer",
+        "revision": "e6849a78530eee9c7056812c4ccdc7b2a58e468c",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing",
+        "ttl": 86400
+      },
+      "successful": true,
+      "decision": {
+        "cutoff": 1779926399,
+        "digest": "8122c708f471849d74392b48ec71c33a8c987805bae176ae56cd579f9e7a6276",
+        "findings": {
+          "threshold": [
+            "unsupported",
+            ""
+          ]
+        },
+        "generation": 5,
+        "incident": "kelp-rseth-2026-04-18",
+        "key": "may27-review",
+        "kind": "evidence",
+        "outcome": "REVIEW",
+        "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+        "scope": "Aave V3 Ethereum Core WETH and Kelp rsETH bridge backing"
+      },
+      "state": {
+        "available": 0,
+        "ceiling": 2500000000000,
+        "committed": 3000000000000,
+        "evidence_stage": "RESTORED",
+        "excess": 500000000000,
+        "expires_at": 1796232949,
+        "funded": true,
+        "generation": 5,
+        "last_cutoff": 1779926399,
+        "native_balance": 7000000000000,
+        "principal": 10000000000000,
+        "restriction": "LIMITED",
+        "review_required": true,
+        "stage": "LIMITED"
+      },
+      "final": true,
+      "decodedCall": {
+        "": "review",
+        "args": [
+          "may27-review"
+        ]
+      },
+      "receiptSha256": "e34d4e19cbb88f49cdf0ac9b309ba1d090e40ecfc103a249c732602ec9f3cb82",
+      "raw": "/verification/receipts/ambiguous.json"
     }
   ],
   "config": {
     "allocator": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
-    "facility": "debd2f245b22066fc933d359ea6551c6d08807357b54562beb70a20ce084f799",
+    "facility": "06d645edffb30b265c24ee85578fa634fe828eb9a537fc2cbb7d9b58916693fb",
     "guardian": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
     "incident": "kelp-rseth-2026-04-18",
-    "policy_hash": "2731602a8161dec550dd02af23cb6ca41e9a869ab3c32121de5d4bcf023e467d",
-    "policy_version": "sluvara/recovery/2",
+    "policy_hash": "2ee56edfaeffffa8a85c17ce633b6cdac06295c3e221892b35eff3dba25085bc",
+    "policy_version": "sluvara/recovery/3",
     "principal": 10000000000000,
     "recipients": [
       "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265"
@@ -288,21 +1901,22 @@
   },
   "state": {
     "available": 0,
-    "ceiling": 0,
-    "committed": 0,
-    "evidence_stage": "LOCKED",
-    "excess": 0,
-    "expires_at": 1796230081,
+    "ceiling": 2500000000000,
+    "committed": 3000000000000,
+    "evidence_stage": "RESTORED",
+    "excess": 500000000000,
+    "expires_at": 1796232949,
     "funded": true,
-    "generation": 1,
-    "last_cutoff": 1776729599,
-    "native_balance": 10000000000000,
+    "generation": 5,
+    "last_cutoff": 1779926399,
+    "native_balance": 7000000000000,
     "principal": 10000000000000,
-    "restriction": "",
-    "review_required": false,
-    "stage": "LOCKED"
+    "restriction": "LIMITED",
+    "review_required": true,
+    "stage": "LIMITED"
   },
-  "capturedAt": "2026-12-01T16:49:01.997Z",
-  "checkedAt": "2026-12-01T16:54:02.736Z",
-  "runStatus": "paused"
+  "capturedAt": "2026-12-01T17:42:45.431Z",
+  "checkedAt": "2026-12-01T17:43:32.498Z",
+  "runStatus": "complete",
+  "sourceRevision": "1cb25c2e80e40778efd41fcb8748b67890f38db3"
 }

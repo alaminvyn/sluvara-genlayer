@@ -25,7 +25,10 @@ type StudioTx = {
   triggered_by?: Hex | null; triggered_on?: string | null; type: number; value: Wei; value_credited?: boolean;
   data: { calldata?: string; contract_code?: string; fee_accounting?: { total_refunded?: Wei } };
   fees?: { deposit: Wei; userValue: Wei; consumed?: Record<string, unknown>; distribution?: Record<string, unknown> };
-  result?: unknown; result_name?: string; consensus_data?: unknown; execution_mode?: string;
+  result?: unknown; result_name?: string;
+  consensus_data?: { leader_receipt?: unknown; votes?: Record<string, string> };
+  consensus_history?: { latestDecision?: { status?: string } };
+  execution_mode?: string;
 };
 export type History = { hash: Hex; status: string; type: number; value: Wei; from_address?: Hex; to_address?: Hex; triggered_by?: Hex | null };
 export type Snapshot = { startedAt: string; observedAt: string; contract: Hex; recipient: Hex;
@@ -146,4 +149,20 @@ export function callFrom(receipt: StudioTx) {
     return { method: object[''], args: object.args };
   }
   return {};
+}
+
+export function hasUserError(receipt: StudioTx, reason: string) {
+  if (receipt.txExecutionResultName !== 'FINISHED_WITH_ERROR') return false;
+  const leader = receipt.consensus_data?.leader_receipt;
+  const entries: unknown[] = Array.isArray(leader) ? leader : [leader];
+  return receipt.result === reason || entries.some(entry => {
+    if (!entry || typeof entry !== 'object' || !('mode' in entry) || entry.mode !== 'leader'
+      || !('result' in entry) || typeof entry.result !== 'string') return false;
+    try {
+      const bytes = Uint8Array.from(atob(entry.result), char => char.charCodeAt(0));
+      return bytes[0] === 1 && new TextDecoder().decode(bytes.subarray(1)) === reason;
+    } catch {
+      return false;
+    }
+  });
 }

@@ -16,7 +16,7 @@ The operator records the start and completion time of each group of RPC observat
 To reproduce the checks while the facility and transactions are present in Studio, run the following from the repository root with the pinned JavaScript dependencies installed.
 
 ```sh
-node scripts/reconcile.mjs evidence/production-v2/wallet-session.json
+node scripts/reconcile.mjs evidence/production-v3/stage2-wallet-session.json
 ```
 
 The command makes read-only RPC calls and refreshes the local verification archive on success. A Studio reset can prevent live reproduction. Published receipt JSON and the reconciliation record retain the bytes and observation times captured before any reset.

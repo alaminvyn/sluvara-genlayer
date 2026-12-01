@@ -6,7 +6,7 @@ Sluvara is a GenLayer recovery facility for earmarked capital. Independent valid
 
 The demonstration replays the 2026 Kelp rsETH incident and the Aave V3 Ethereum Core WETH recovery. Sluvara's 0%, 25%, and 100% caps are hypothetical project policy. Aave and Kelp provide historical evidence.
 
-**Demonstration status.** The corrected facility is funded and LOCKED after the finalized April review. Its May review ended with undetermined consensus, and no allocation from this facility has been confirmed.
+**Demonstration verified.** The corrected facility funded 100 units, delivered 30 through two separate credited SENDs, rejected an over-cap request, and ended with zero available capacity after the guardian downgrade and conflicting-evidence review.
 
 - [Contract](contracts/sluvara.py)
 - [Wallet-free reviewer guide](docs/REVIEWER_GUIDE.md)

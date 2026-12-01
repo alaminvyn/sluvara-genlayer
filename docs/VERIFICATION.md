@@ -1,30 +1,46 @@
 # Verified Hosted Studionet execution
 
-Sluvara’s corrected facility deployed, received its approved principal, and finalized an April LOCKED decision. The May review ended with undetermined consensus, leaving the facility LOCKED with 0 available and 0 committed. No corrected facility allocation was attempted or delivered.
+The independently verified demonstration passed. All ten approved parent transactions finalized. Two separate SENDs credited the fixed recipient, the over-cap request moved no funds, and the final REVIEW granted no new capacity.
 
-- Facility [0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642](https://explorer-studio.genlayer.com/address/0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642)
-- Signer `0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B`
+- [V3 facility](https://explorer-studio.genlayer.com/address/0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68) · `0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68`
 - Approved recipient `0xD62c747bC929025ea2b337Da8dfFf8c95d84A265`
-- [Corrected contract revision](https://github.com/alaminvyn/sluvara-genlayer/blob/e6849a78530eee9c7056812c4ccdc7b2a58e468c/contracts/sluvara.py) · SHA-256 `788ba84c40089f7f53984949d68ce25264010aef482f27a6981ff3d265951530`
+- [Deployed source](https://github.com/alaminvyn/sluvara-genlayer/blob/1cb25c2e80e40778efd41fcb8748b67890f38db3/contracts/sluvara.py) · SHA-256 `db7590ba70c67650265bab59b29e342838fe65e1d8ed49236c2b96b07c468de4`
+- Historical evidence revision `e6849a78530eee9c7056812c4ccdc7b2a58e468c`
+- [Independent reconciliation](../public/verification/reconciliation.json) · [Raw receipt index](../public/verification/index.json)
 
-| Operation | Verified outcome | Deposit in simulated GEN |
-| --- | --- | ---: |
-| [Deploy](https://explorer-studio.genlayer.com/tx/0x0534bbda9877dc43bb64b6c0fe6ea7a51c1772ecc7583c18e9eb6105bf4ae8c2) | Finalized, deployed bytes matched pinned source | 0.075000000000018429 |
-| [Fund](https://explorer-studio.genlayer.com/tx/0x5c583456e297aafac7f9cd2e7590dc9cb5ab6cbe61adcd43b3084c9383cab3f3) | Finalized, 0.00001 simulated GEN credited to the facility | 0.075000000000018429 |
-| [April review](https://explorer-studio.genlayer.com/tx/0xf8dfd0adea6daca7e298eca286c9533311a319688ebae54c43eea1147fa662d4) | Consensus accepted. Finalized decision LOCKED, generation 1. | 0.100000000000021017 |
-| [May review](https://explorer-studio.genlayer.com/tx/0x819558d7f4400373a6fdd6d84a85df70dfde81363eb00ad8396dc4996c22a1c4) | Finalized with an UNDETERMINED consensus outcome. No stored May decision. | 0.100000000000021017 |
+## Parent transactions
 
-The funding snapshot and later independent balance read show the facility at 10,000,000,000,000 wei and the recipient at 1,000,000,000,000 wei. The recipient amount is fully attributable to the separate custody prototype. The corrected history has four parent records and zero SENDs. Total corrected deposits are 0.350000000000078892 GEN. Studio receipt refunds bring its net protocol fees to 0.000394965000004523 GEN. The principal is accounted for separately.
+| Operation | Result |
+| --- | --- |
+| [Deploy V3](https://explorer-studio.genlayer.com/tx/0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e) | Source hash matched; initially unfunded |
+| [April LOCKED](https://explorer-studio.genlayer.com/tx/0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6) | Accepted · generation 1 |
+| [May LIMITED](https://explorer-studio.genlayer.com/tx/0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f) | Accepted · generation 2 |
+| [Fund 100 units](https://explorer-studio.genlayer.com/tx/0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69) | 100 units credited to the facility |
+| [Allocate 10 units](https://explorer-studio.genlayer.com/tx/0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e) | [Separate finalized credited SEND](https://explorer-studio.genlayer.com/tx/0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a) |
+| [Reject 16-unit request](https://explorer-studio.genlayer.com/tx/0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288) | Finalized with OUTSIDE_CAPACITY; no transfer |
+| [May RESTORED](https://explorer-studio.genlayer.com/tx/0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f) | Accepted · generation 3 |
+| [Allocate 20 units](https://explorer-studio.genlayer.com/tx/0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3) | [Separate finalized credited SEND](https://explorer-studio.genlayer.com/tx/0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20) |
+| [Guardian downgrade](https://explorer-studio.genlayer.com/tx/0x51ce90617422bcfac753e96b638c19e0e887d9e3d5912984e65c00f7f78750c8) | Generation 4; ceiling 25, committed 30, capacity 0, excess 5 |
+| [Conflicting evidence REVIEW](https://explorer-studio.genlayer.com/tx/0x055c9248f7ff6dfee1187555629324d3ffa8d47b6849a22bf82d57b4a574afd7) | Accepted · generation 5 · capacity 0 |
 
-See the [independent reconciliation](../public/verification/reconciliation.json), [verification index](../public/verification/index.json), [raw finalized receipts](../public/verification/receipts/), and [finalized storage read](../evidence/production-v2/limited-finalized-state.json). The archived custody prototype independently proves one prior native SEND; the assets and receipts belong to the [separate custody gate](../evidence/custody_audit.json).
+LIMITED, RESTORED and the final REVIEW each used one approved leader rotation. The rejected request finalized after consensus accepted the deterministic error.
 
-## May consensus diagnosis
+## Settlement and balances
 
-The [first two rounds](../evidence/production-v2/limited-undetermined-rpc.json) show a specific failure in each round.
+One unit equals 0.0000001 simulated GEN. The recipient held 10 units from the separate custody prototype before this run.
 
-1. The first leader returned `INVALID_MODEL_ANCHOR` from the typed findings check. That error covers an anchor on an absent or unclear field, an unknown source ID, or a source of a disallowed kind. The raw model response is absent from the model telemetry, so the exact field cannot be recovered.
-2. The rotated leader returned LIMITED, citing the Kelp update for partial recovery and the adapter transfer for the matching refill. The round ended with two agree and three disagree. The disagreeing receipts flag nondeterministic equivalence slot 0. The May packet has just one allowed bridge source and one eligible chain receipt for the decisive fields, so a different valid citation cannot explain the vote. The three validators’ independent findings are unavailable. The retained outer LIMITED execution mirrors the leader result even though consensus did not adopt it.
+| Observation | Facility balance | Recipient balance |
+| --- | ---: | ---: |
+| After funding | 100 u | 10 u |
+| After 10-unit SEND | 90 u | 20 u |
+| After rejected 16-unit request | 90 u | 20 u |
+| After 20-unit SEND and through final REVIEW | 70 u | 40 u |
 
-The immutable deployment cannot change its model prompt or evidence bytes. A targeted source correction should separately validate decisive claims, give the model the exact eligible item IDs for each claim, and keep unknown or unsupported decisive findings from opening capacity. Fields immaterial to a tier should not cause an invalid-anchor error. Validators still need to evaluate independently whether the operator statement substantiates the exact transfer. Rehearsal should include the actual two-item May packet, invalid anchors on unused fields, and contrasting statements about otherwise identical executed events.
+- Allocation 1 ID `7d4e4307347778e370790e867e3f499ec5fe936b296b234550ce69edde830788` · credited 0.000001 simulated GEN. [SEND receipt](https://explorer-studio.genlayer.com/tx/0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a)
+- Allocation 2 ID `f031edd3b1abca471721f9ee40297a53f0f062e561084ac46326323d54d6f047` · credited 0.000002 simulated GEN. [SEND receipt](https://explorer-studio.genlayer.com/tx/0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20)
 
-One more rotated review using the previously verified quote of 0.100000000000021017 GEN, followed by the planned six remaining operations, would bring cumulative deposits to 1.275000000000291963 GEN. The owner-approved aggregate cap is 1.20 GEN, and another review would need separate approval. A fresh corrected deployment with all ten operations under the previous fee plan would estimate 1.525000000000349838 GEN in cumulative deposits and another 0.00001 GEN principal. The existing V1 and V2 reserves each remain locked. No financial action is pending.
+V3 fee deposits totaled 0.850000000000194642 simulated GEN. Studio refunds left net V3 protocol fees of 0.001122833500010991. Including the earlier V1 and V2 deposits, cumulative deposits were 1.525000000000349838, below the approved 1.53 cap. Funding principal was 0.00001 simulated GEN.
+
+The previous contracts’ 0.00001 simulated GEN reserves were independently checked and remain intact. The earlier failures and the custody gate stay in the audit trail. [V2 diagnostic snapshot](https://github.com/alaminvyn/sluvara-genlayer/blob/39badd6fcbf00beb3671b09560933c3333c142e5/docs/VERIFICATION.md) · [Custody gate](../evidence/custody_audit.json)
+
+Hosted Studionet 61999 uses real model calls, simulated consensus and simulated GEN. State is resettable. The archive retains the checked receipts and timestamped balance observations. Studio-only submission eligibility remains unresolved.

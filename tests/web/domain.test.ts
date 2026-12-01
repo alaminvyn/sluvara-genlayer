@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAIN_ID, UNIT, gen, MAX_FEE, parseUnits, quoteCurrent, RECIPIENT, SIGNER, units, verifyQuote, type Hex, type WalletProvider } from '../../src/domain.ts';
 import { guardWalletSend } from '../../src/wallet.ts';
-import { reconciliation, type Snapshot } from '../../src/chain.ts';
+import { hasUserError, reconciliation, type Snapshot } from '../../src/chain.ts';
 
 test('unit conversion keeps all wei precise', () => {
   assert.equal(parseUnits('0.00000000001'), 1n);
@@ -60,4 +60,17 @@ test('reconciliation rejects isolated balance or receipt lookalikes', () => {
   assert.ok(!reconciliation(before, { ...after, recipientWei: '0x1f' }, parent, child, 20n));
   assert.ok(!reconciliation(before, { ...after, recipientNonce: '0x1' }, parent, child, 20n));
   assert.ok(!reconciliation(before, { ...after, contractHistory: [send] }, parent, child, 20n));
+});
+
+test('over-cap proof requires an exact user error in failed leader execution', () => {
+  const address = SIGNER;
+  const result = Buffer.concat([Buffer.from([1]), Buffer.from('OUTSIDE_CAPACITY')]).toString('base64');
+  const leader = { mode: 'leader', result };
+  const receipt = { tx_id: ('0x' + 'b'.repeat(64)) as Hex, status: 'FINALIZED',
+    txExecutionResultName: 'FINISHED_WITH_ERROR', sender: address, recipient: RECIPIENT, type: 2, value: '0',
+    data: {}, consensus_data: { leader_receipt: [leader] } };
+  assert.ok(hasUserError(receipt, 'OUTSIDE_CAPACITY'));
+  assert.ok(!hasUserError(receipt, 'OUTSIDE'));
+  assert.ok(!hasUserError({ ...receipt, txExecutionResultName: 'FINISHED_WITH_RETURN' }, 'OUTSIDE_CAPACITY'));
+  assert.ok(!hasUserError({ ...receipt, consensus_data: { leader_receipt: [{ ...leader, mode: 'validator' }] } }, 'OUTSIDE_CAPACITY'));
 });

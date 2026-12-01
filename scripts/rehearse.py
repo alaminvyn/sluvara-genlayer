@@ -1,10 +1,11 @@
 """Read-only Hosted Studionet rehearsal. It never builds or sends a signed transaction."""
 
+from argparse import ArgumentParser
+from base64 import b64decode
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
 import urllib.request
 
 from genlayer_py.abi import calldata
@@ -34,10 +35,10 @@ def simulate(code, args, method):
     return json.loads(request(STUDIO, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": [params]}).encode()))
 
 
-def main(revision, destination):
+def main(revision, destination, local_source):
     root = f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}"
-    source = request(root + "/contracts/sluvara.py")
-    if source != Path("contracts/sluvara.py").read_bytes():
+    source = Path("contracts/sluvara.py").read_bytes()
+    if not local_source and source != request(root + "/contracts/sluvara.py"):
         raise RuntimeError("Local code differs from public source")
     catalog = json.loads(request(root + "/public/historical/index.json"))
     cases = {}
@@ -61,11 +62,13 @@ def main(revision, destination):
     probe = marker + b"""        key, _, hash_value = catalog[0].partition("=")
         def compare_rehearsal():
             packet = _packet(repository, revision, key, hash_value, incident, scope)
-            first = _assess(packet, hash_value)
+            first, first_support = _assess(packet, hash_value)
             independent_packet = _packet(repository, revision, key, hash_value, incident, scope)
-            second = _assess(independent_packet, hash_value)
+            second, second_support = _assess(independent_packet, hash_value)
             return {"outcomes": [first["outcome"], second["outcome"]],
-                    "equivalent": _equivalent(independent_packet, first, second)}
+                    "equivalent": _equivalent(first, second, second_support)
+                                  and _equivalent(second, first, first_support),
+                    "findings": [first["findings"], second["findings"]]}
         def check_rehearsal(leader):
             return isinstance(leader, gl.vm.Return) and leader.calldata == compare_rehearsal()
         result = gl.vm.run_nondet(compare_rehearsal, check_rehearsal)
@@ -82,19 +85,31 @@ def main(revision, destination):
         stdout = vm.get("stdout", "") if isinstance(vm, dict) else ""
         line = next((line for line in stdout.splitlines() if line.startswith("SLUVARA_REHEARSAL ")), "")
         verdict = json.loads(line.removeprefix("SLUVARA_REHEARSAL ")) if line else None
-        print(key, verdict or vm.get("stderr", "").splitlines()[-4:], flush=True)
-        return key, {"comparison": verdict, "raw": result}
+        encoded = receipt.get("eq_outputs", {}).get("0")
+        output = b64decode(encoded) if encoded else b""
+        decoded = calldata.decode(output[1:]) if output.startswith(b"\x00") else None
+        passed = (receipt.get("execution_result") == "SUCCESS" and bool(verdict) and decoded == verdict
+                  and verdict["equivalent"] is True and verdict["outcomes"] == [EXPECTED[key], EXPECTED[key]])
+        model = receipt.get("node_config", {}).get("primary_model", {}).get("model")
+        print(key, model, verdict or vm.get("stderr", "").splitlines()[-4:], "PASS" if passed else "FAIL", flush=True)
+        return key, {"comparison": verdict, "model": model, "passed": passed, "raw": result}
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         outcome = dict(pool.map(read, EXPECTED))
-    result = {"revision": revision, "sha256": sha256(source).hexdigest(), "constructor": deployment,
-              "simulationOnly": True, "cases": outcome}
-    Path(destination).write_text(json.dumps(result, indent=2) + "\n")
-    for key, expected in EXPECTED.items():
-        comparison = outcome[key]["comparison"]
-        if comparison != {"outcomes": [expected, expected], "equivalent": True}:
-            raise SystemExit(f"Unsigned rehearsal did not pass: {key}")
+    passed = all(run["passed"] for run in outcome.values())
+    result = {"historicalRevision": revision, "sha256": sha256(source).hexdigest(), "localSource": local_source, "rpc": STUDIO,
+              "constructor": deployment, "simulationOnly": True, "allPassed": passed, "cases": outcome}
+    output = Path(destination)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + "\n")
+    if not passed:
+        raise SystemExit("Unsigned rehearsal did not pass every case")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("revision", help="Public revision containing the pinned evidence")
+    parser.add_argument("destination")
+    parser.add_argument("--local-source", action="store_true", help="Rehearse an unpublished candidate")
+    options = parser.parse_args()
+    main(options.revision, options.destination, options.local_source)

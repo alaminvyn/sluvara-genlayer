@@ -1,0 +1,203 @@
+{
+  "checkedAt": "2026-12-01T17:26:16.285Z",
+  "chainId": 61999,
+  "address": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+  "signer": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+  "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+  "quotes": {
+    "standard": {
+      "distribution": {
+        "leaderTimeunitsAllocation": "100",
+        "validatorTimeunitsAllocation": "200",
+        "appealRounds": "1",
+        "executionBudgetPerRound": "25000000000000000",
+        "executionConsumed": "0",
+        "totalMessageFees": "0",
+        "rotations": [
+          "0",
+          "0"
+        ],
+        "maxPriceGenPerTimeUnit": "2",
+        "storageFeeMaxGasPrice": "300000000",
+        "receiptFeeMaxGasPrice": "300000000"
+      },
+      "feeValue": "75000000000018429",
+      "userValue": "0",
+      "total": "75000000000018429",
+      "source": "network-default",
+      "verification": {
+        "status": "verified",
+        "expectedHash": "0xc2290abdd5d3a5cf3ab17c459e3ef47d5567c902738cd0eaddc15d593bafcc20",
+        "actualHash": "0xc2290abdd5d3a5cf3ab17c459e3ef47d5567c902738cd0eaddc15d593bafcc20"
+      },
+      "breakdown": {
+        "timeUnitFees": "18429",
+        "executionBudget": "75000000000000000",
+        "messageFees": "0"
+      },
+      "caps": {
+        "genPerTimeUnit": "2",
+        "storagePrice": "300000000",
+        "receiptPrice": "300000000"
+      },
+      "refundable": true
+    },
+    "funding": {
+      "distribution": {
+        "leaderTimeunitsAllocation": "100",
+        "validatorTimeunitsAllocation": "200",
+        "appealRounds": "1",
+        "executionBudgetPerRound": "25000000000000000",
+        "executionConsumed": "0",
+        "totalMessageFees": "0",
+        "rotations": [
+          "0",
+          "0"
+        ],
+        "maxPriceGenPerTimeUnit": "2",
+        "storageFeeMaxGasPrice": "300000000",
+        "receiptFeeMaxGasPrice": "300000000"
+      },
+      "feeValue": "75000000000018429",
+      "userValue": "10000000000000",
+      "total": "75010000000018429",
+      "source": "network-default",
+      "verification": {
+        "status": "verified",
+        "expectedHash": "0xc2290abdd5d3a5cf3ab17c459e3ef47d5567c902738cd0eaddc15d593bafcc20",
+        "actualHash": "0xc2290abdd5d3a5cf3ab17c459e3ef47d5567c902738cd0eaddc15d593bafcc20"
+      },
+      "breakdown": {
+        "timeUnitFees": "18429",
+        "executionBudget": "75000000000000000",
+        "messageFees": "0"
+      },
+      "caps": {
+        "genPerTimeUnit": "2",
+        "storagePrice": "300000000",
+        "receiptPrice": "300000000"
+      },
+      "refundable": true
+    },
+    "review": {
+      "distribution": {
+        "leaderTimeunitsAllocation": "100",
+        "validatorTimeunitsAllocation": "200",
+        "appealRounds": "1",
+        "executionBudgetPerRound": "25000000000000000",
+        "executionConsumed": "0",
+        "totalMessageFees": "0",
+        "rotations": [
+          "1",
+          "0"
+        ],
+        "maxPriceGenPerTimeUnit": "2",
+        "storageFeeMaxGasPrice": "300000000",
+        "receiptFeeMaxGasPrice": "300000000"
+      },
+      "feeValue": "100000000000021017",
+      "userValue": "0",
+      "total": "100000000000021017",
+      "source": "network-default",
+      "verification": {
+        "status": "verified",
+        "expectedHash": "0x0112264640256b215dd35481bf499ef615132e9dedc7317db086d7605974c51a",
+        "actualHash": "0x0112264640256b215dd35481bf499ef615132e9dedc7317db086d7605974c51a"
+      },
+      "breakdown": {
+        "timeUnitFees": "21017",
+        "executionBudget": "100000000000000000",
+        "messageFees": "0"
+      },
+      "caps": {
+        "genPerTimeUnit": "2",
+        "storagePrice": "300000000",
+        "receiptPrice": "300000000"
+      },
+      "refundable": true
+    }
+  },
+  "rows": [
+    {
+      "action": "Fund exactly 100 units",
+      "depositWei": "75000000000018429",
+      "principalWei": "10000000000000",
+      "rotations": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "action": "Allocate 10 units under finalized LIMITED",
+      "depositWei": "75000000000018429",
+      "principalWei": "0",
+      "requestedTransferWei": "1000000000000",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "rotations": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "action": "Attempt the expected over-cap rejection of 16 units",
+      "depositWei": "75000000000018429",
+      "principalWei": "0",
+      "requestedTransferWei": "1600000000000",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "rotations": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "action": "Review the May restoration packet for RESTORED",
+      "depositWei": "100000000000021017",
+      "principalWei": "0",
+      "rotations": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "action": "Allocate 20 units under finalized RESTORED",
+      "depositWei": "75000000000018429",
+      "principalWei": "0",
+      "requestedTransferWei": "2000000000000",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "rotations": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "action": "Restrict the ceiling to LIMITED as guardian",
+      "depositWei": "75000000000018429",
+      "principalWei": "0",
+      "rotations": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "action": "Review the conflicting-evidence packet for REVIEW",
+      "depositWei": "100000000000021017",
+      "principalWei": "0",
+      "rotations": [
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "perTransactionCapWei": "120000000000000000",
+  "stage1DepositWei": "275000000000060463",
+  "stage1NetFeesWei": "316858500003467",
+  "cumulativeUsedDepositWei": "950000000000215659",
+  "currentCapWei": "1200000000000000000",
+  "remainingUnderCurrentCapWei": "249999999999784341",
+  "proposedStage2DepositWei": "575000000000134179",
+  "proposedStage2PrincipalWei": "10000000000000",
+  "postStage2DepositWei": "1525000000000349838",
+  "shortfallUnderCurrentCapWei": "325000000000349838",
+  "proposedCapWei": "1530000000000000000",
+  "headroomIfApprovedWei": "4999999999650162"
+}

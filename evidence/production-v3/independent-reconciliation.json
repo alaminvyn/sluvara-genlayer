@@ -1,0 +1,166 @@
+{
+  "checkedAt": "2026-12-01T17:43:32.498Z",
+  "chainId": 61999,
+  "contract": "0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68",
+  "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+  "sourceSha256": "db7590ba70c67650265bab59b29e342838fe65e1d8ed49236c2b96b07c468de4",
+  "principalWei": "10000000000000",
+  "deliveredWei": "3000000000000",
+  "contractBalance": "0x65dd0837000",
+  "recipientBalance": "0x3a352944000",
+  "priorFacilityProtocolDepositWei": "675000000000155196",
+  "facilityProtocolDepositWei": "850000000000194642",
+  "aggregateProtocolDepositWei": "1525000000000349838",
+  "netFeeWei": "1122833500010991",
+  "transfers": [
+    {
+      "parent": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+      "send": "0x38aa2cc43c46b52f69218df76e0e628b0c7eef1897bdd5a4a005b1316191174a",
+      "allocation": "7d4e4307347778e370790e867e3f499ec5fe936b296b234550ce69edde830788",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "amountWei": "1000000000000",
+      "before": {
+        "contractWei": "0x9184e72a000",
+        "recipientWei": "0xe8d4a51000",
+        "at": "2026-12-01T17:33:54.623Z"
+      },
+      "after": {
+        "contractWei": "0x82f79cd9000",
+        "recipientWei": "0x1d1a94a2000",
+        "at": "2026-12-01T17:34:43.478Z"
+      }
+    },
+    {
+      "parent": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+      "send": "0x564e3ded17bf2eb10b3ae02e7a544de72184728213e6fb38c1bf8bbaad0a9f20",
+      "allocation": "f031edd3b1abca471721f9ee40297a53f0f062e561084ac46326323d54d6f047",
+      "recipient": "0xD62c747bC929025ea2b337Da8dfFf8c95d84A265",
+      "amountWei": "2000000000000",
+      "before": {
+        "contractWei": "0x82f79cd9000",
+        "recipientWei": "0x1d1a94a2000",
+        "at": "2026-12-01T17:38:34.438Z"
+      },
+      "after": {
+        "contractWei": "0x65dd0837000",
+        "recipientWei": "0x3a352944000",
+        "at": "2026-12-01T17:39:23.783Z"
+      }
+    }
+  ],
+  "fees": [
+    {
+      "key": "deploy",
+      "parent": "0xb5c8bbb65723e21af3828a224fe0e50a355bd756a836ea09d67733cf738d6c3e",
+      "principalWei": "0",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74921186250017371",
+      "netFeeWei": "78813750001058"
+    },
+    {
+      "key": "locked",
+      "parent": "0x763ec9fdf3c321b25c850172fab0803d34bc93549ebc0493f823f135463c03e6",
+      "principalWei": "0",
+      "protocolDepositWei": "100000000000021017",
+      "refundWei": "99920521500020194",
+      "netFeeWei": "79478500000823"
+    },
+    {
+      "key": "limited",
+      "parent": "0xfd370880311da46b334d4c4ed034e2874b7e5f2f9e9da0ababbb02dcf027b87f",
+      "principalWei": "0",
+      "protocolDepositWei": "100000000000021017",
+      "refundWei": "99841433750019431",
+      "netFeeWei": "158566250001586"
+    },
+    {
+      "key": "fund",
+      "parent": "0x7e301bd431b4239b841bca3913eed7a5476e1914267686b96401ca4fcb769c69",
+      "principalWei": "10000000000000",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74921370750017371",
+      "netFeeWei": "78629250001058"
+    },
+    {
+      "key": "limited-delivery",
+      "parent": "0x0ecf4bd8e0eb66ed33209af7f3581490665ff0d24037a10c623d059ed62f2f5e",
+      "principalWei": "0",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74873687000017606",
+      "netFeeWei": "126313000000823"
+    },
+    {
+      "key": "over-cap",
+      "parent": "0x2f8668f32824969d1cd84b09767c687f98d64627fffb4b2d6f4366bed8c6f288",
+      "principalWei": "0",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74921372000017606",
+      "netFeeWei": "78628000000823"
+    },
+    {
+      "key": "restored",
+      "parent": "0x1ade871b3d06428d848a10b5190936a5487f06fd6e4990bc0bd7cca61e97822f",
+      "principalWei": "0",
+      "protocolDepositWei": "100000000000021017",
+      "refundWei": "99841208750019429",
+      "netFeeWei": "158791250001588"
+    },
+    {
+      "key": "restored-delivery",
+      "parent": "0xff41611b592e1f2ae84a92118089e650077deca6d3e54c690c9dacccb0c015e3",
+      "principalWei": "0",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74873686750017606",
+      "netFeeWei": "126313250000823"
+    },
+    {
+      "key": "downgrade",
+      "parent": "0x51ce90617422bcfac753e96b638c19e0e887d9e3d5912984e65c00f7f78750c8",
+      "principalWei": "0",
+      "protocolDepositWei": "75000000000018429",
+      "refundWei": "74921369250017606",
+      "netFeeWei": "78630750000823"
+    },
+    {
+      "key": "ambiguous",
+      "parent": "0x055c9248f7ff6dfee1187555629324d3ffa8d47b6849a22bf82d57b4a574afd7",
+      "principalWei": "0",
+      "protocolDepositWei": "100000000000021017",
+      "refundWei": "99841330500019431",
+      "netFeeWei": "158669500001586"
+    }
+  ],
+  "finalState": {
+    "available": 0,
+    "ceiling": 2500000000000,
+    "committed": 3000000000000,
+    "evidence_stage": "RESTORED",
+    "excess": 500000000000,
+    "expires_at": 1796232949,
+    "funded": true,
+    "generation": 5,
+    "last_cutoff": 1779926399,
+    "native_balance": 7000000000000,
+    "principal": 10000000000000,
+    "restriction": "LIMITED",
+    "review_required": true,
+    "stage": "LIMITED"
+  },
+  "priorReserves": [
+    {
+      "address": "0x1aC1637B5c7743125f67136aaD058a4C87BbE62c",
+      "balanceWei": "10000000000000",
+      "currentWei": "10000000000000"
+    },
+    {
+      "address": "0xd858d3f26A6dbBd2Da90Be57222a7494D93FE642",
+      "balanceWei": "10000000000000",
+      "currentWei": "10000000000000"
+    }
+  ],
+  "signerNonces": {
+    "latestNonce": "0x19",
+    "pendingNonce": "0x19"
+  },
+  "balanceMethod": "Captured latest balance observations with isolated histories, corroborated by fresh history and backward reconciliation from final balances"
+}
