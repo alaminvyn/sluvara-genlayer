@@ -6,6 +6,17 @@ Hosted Studionet 61999 is the demonstration environment. The production web rele
 
 The approved facility at [0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68](https://explorer-studio.genlayer.com/address/0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68) passed the independent execution gate. [Receipt evidence](VERIFICATION.md)
 
+## Production release
+
+- Website [sluvara.vercel.app](https://sluvara.vercel.app/)
+- Frontend Git revision [`7b77b5fb8108bea1b21a070743037ccdb9eb3f3e`](https://github.com/alaminvyn/sluvara-genlayer/tree/7b77b5fb8108bea1b21a070743037ccdb9eb3f3e)
+- Vercel project `alaminvyn/sluvara` on the Hobby plan. Deployment `dpl_Ecj3ytK1PVNHeJH2kMfnwyu1n7eo` was built from a Git archive through Vercel Drop.
+- ZIP SHA-256 `af50b4b989befb897319434f47d03d4da26f45d411b4ee200c921292f838419b`.
+
+The GitHub repository and Vercel deployment are published separately. A GitHub push does not redeploy the Vercel project. Submit the reviewed Git archive for each production update.
+
+The five anonymous routes, entry bundles, and the verified evidence files matched the local release bytes. The production browser checks covered the live mobile ledger and the archive when Studio was blocked. [Production verification](../evidence/production-v3/vercel-production-verification.json) · [Desktop capture](../artifacts/production-desktop.png) · [Mobile capture](../artifacts/production-mobile.png)
+
 The site builds with Node 24, pnpm 11.25.0, and the lockfile. Vercel serves the `dist` output and rewrites application routes while preserving the static evidence and brand paths in `vercel.json`.
 
 For a manual deployment, publish the verified frontend commit, then create a source ZIP for that exact revision.

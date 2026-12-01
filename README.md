@@ -8,6 +8,8 @@ The demonstration replays the 2026 Kelp rsETH incident and the Aave V3 Ethereum 
 
 **Demonstration verified.** The corrected facility funded 100 units, delivered 30 through two separate credited SENDs, rejected an over-cap request, and ended with zero available capacity after the guardian downgrade and conflicting-evidence review.
 
+[Open Sluvara](https://sluvara.vercel.app/) · [Wallet-free verification](https://sluvara.vercel.app/verify)
+
 - [Contract](contracts/sluvara.py)
 - [Wallet-free reviewer guide](docs/REVIEWER_GUIDE.md)
 - [Recovery policy](docs/POLICY.md)

@@ -1,0 +1,146 @@
+{
+  "production": "https://sluvara.vercel.app",
+  "checkedAt": "2026-12-01T17:55:09.303Z",
+  "frontendCommit": "7b77b5fb8108bea1b21a070743037ccdb9eb3f3e",
+  "contractCommit": "1cb25c2e80e40778efd41fcb8748b67890f38db3",
+  "observed": [
+    {
+      "route": "/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "sha256": "18f44d0fbbd3b30b54c37959e66831cc396547c21f011e9f6c58ac40e1ea05b9"
+    },
+    {
+      "route": "/recovery",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "sha256": "18f44d0fbbd3b30b54c37959e66831cc396547c21f011e9f6c58ac40e1ea05b9"
+    },
+    {
+      "route": "/facility",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "sha256": "18f44d0fbbd3b30b54c37959e66831cc396547c21f011e9f6c58ac40e1ea05b9"
+    },
+    {
+      "route": "/activity",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "sha256": "18f44d0fbbd3b30b54c37959e66831cc396547c21f011e9f6c58ac40e1ea05b9"
+    },
+    {
+      "route": "/verify",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "sha256": "18f44d0fbbd3b30b54c37959e66831cc396547c21f011e9f6c58ac40e1ea05b9"
+    },
+    {
+      "route": "/assets/index-DYkTaLQM.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "sha256": "f17370bde37169b616d99b52483f56ce72c6ac87a262b8a7bd5090b529a17445"
+    },
+    {
+      "route": "/assets/index-BJuwo4TM.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8",
+      "sha256": "70dfb0a01a271c45a0569c4b4b070c78faec8541bab1f933aa7e4d2331b72a31"
+    },
+    {
+      "route": "/verification/index.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "8d5d2f7e32d78e7f32eb47fdcc6e62aead720367e9c630cc0c69aef87889f6b3"
+    },
+    {
+      "route": "/verification/reconciliation.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "95cc691393b1e034ead6b65228a2d095ef9b343fb588cd845339fffd75fb03ab"
+    },
+    {
+      "route": "/verification/receipts/deploy.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "66d74a04a55cb6d2b0b8a1d4d5bbc78942f13f193f0438bb1b2e11d404f22d0c"
+    },
+    {
+      "route": "/verification/receipts/locked.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "661d09522c0df53feb40b0f22f2fbe7d6f46a7cea78b7934f89aec9d2645921b"
+    },
+    {
+      "route": "/verification/receipts/limited.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "cc6d2a956ebfa61bf0c0eee3c2229213ef8133d80d48983137d2aa6f7a217260"
+    },
+    {
+      "route": "/verification/receipts/fund.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "d1eef075c3e1aa83dee8ff62ca44c4ba2da1c15aea3e04a9f13130c8bc5a2213"
+    },
+    {
+      "route": "/verification/receipts/limited-delivery.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "6ebfa70d5b040e84759f380089bea0c2567c5206038bb88f855a8ce649bca4c9"
+    },
+    {
+      "route": "/verification/receipts/over-cap.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "8271f1c168ceb02dc672e9ac1375d1e7de189bb09750daf218b24c954dec4f84"
+    },
+    {
+      "route": "/verification/receipts/restored.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "2e5d574bd4e1c4de934976d47f24c941160422436cb94a182098a0d82b322453"
+    },
+    {
+      "route": "/verification/receipts/restored-delivery.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "b305ed257b45bc4fcbac577d135df5995e6d7aa2db2dad8cc6577056ffb56423"
+    },
+    {
+      "route": "/verification/receipts/downgrade.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "0ee1dafb15058e570369bf7c4912e45e25a566268a35fd70f8ba70f434a5ebbc"
+    },
+    {
+      "route": "/verification/receipts/ambiguous.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "e34d4e19cbb88f49cdf0ac9b309ba1d090e40ecfc103a249c732602ec9f3cb82"
+    },
+    {
+      "route": "/historical/index.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "c3a62f3a78435cbf09da1de6d89486aebfa777c128485fdfd65b4aa9c83b0303"
+    },
+    {
+      "route": "/historical/may27.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "sha256": "9493967da806442fd59f851704961565a64fb1cba02d79e6ea8c5d493809c4e2"
+    },
+    {
+      "route": "/brand/logo.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "sha256": "ad242aef4097699cd234705e1c6fbee817d3fa74e892c990efc5dc067d41a8a8"
+    },
+    {
+      "route": "/brand/favicon.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "sha256": "f4d2e16011ec457d2b3aa76d9434272bd36c7bc1ec84cf96c2ab5565875edd2a"
+    }
+  ]
+}
