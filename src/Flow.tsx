@@ -19,7 +19,7 @@ function share(numerator: bigint, denominator: bigint) {
 export function CapitalFlow({ steps, controlledState, label }: { steps: StepRecord[]; controlledState?: FacilityState; label?: string }) {
   const [pick, setPick] = useState('');
   const active = checkpoints.find(item => item.id === pick)
-    || checkpoints.find(item => item.id === 'restored-delivery' && steps.some(step => step.id === item.id && step.final))
+    || [...checkpoints].reverse().find(item => steps.some(step => step.id === item.id && step.final))
     || checkpoints[1];
   const recordIndex = steps.findIndex(step => step.id === active.id && step.final);
   const record = recordIndex >= 0 ? steps[recordIndex] : undefined;
@@ -35,16 +35,16 @@ export function CapitalFlow({ steps, controlledState, label }: { steps: StepReco
   const availableShare = remaining === null ? 0 : share(remaining, principal);
   const pendingShare = pending === null ? 0 : share(pending, principal);
   const isRestricted = Boolean(state?.restriction || state?.review_required);
-  const descriptor = label || (record ? 'Archived execution' : 'Policy preview');
+  const descriptor = label || (record ? 'Historical checkpoint' : 'Policy preview');
   const marker = isRestricted || stage === 'LOCKED' ? 'restricted' : stage === 'LIMITED' ? 'limited' : 'restored';
 
-  return <figure className="flow-panel" aria-label="Capital flow from funded reserve through the policy ceiling to the recipient">
+  return <figure className="flow-panel" aria-label="Capital flow from funded reserve through the Sluvara policy ceiling to the recipient">
     <div className="flow-head">
       <div><span className="flow-heading">Capital flow</span><span className="flow-caption">{descriptor}</span></div>
       <span className={`flow-stage ${marker}`}><i />{isRestricted ? 'Restricted' : stage.toLowerCase()}</span>
     </div>
     <div className="flow-canvas">
-      <svg viewBox="0 0 600 244" role="img" aria-label={`Policy ceiling ${Math.round(cap * 100)} percent.${delivered === null ? '' : ` Confirmed delivery ${units(delivered)} units.`}`}>
+      <svg viewBox="0 0 600 244" role="img" aria-label={`Sluvara policy ceiling ${Math.round(cap * 100)} percent.${delivered === null ? '' : ` Confirmed delivery ${units(delivered)} units.`}`}>
         <defs>
           <pattern id="flow-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#A998D8" opacity=".22" /></pattern>
         </defs>
@@ -69,7 +69,7 @@ export function CapitalFlow({ steps, controlledState, label }: { steps: StepReco
     </div>
     <dl className="flow-ledger">
       <div><dt>Reserve funded</dt><dd>{value(state?.funded ? principal : null)} <small>{state?.funded ? 'u' : ''}</small></dd></div>
-      <div><dt>Policy ceiling</dt><dd>{state ? value(state.ceiling) : `${Math.round(cap * 100)}%`} <small>{state ? 'u' : ''}</small></dd></div>
+      <div><dt>Sluvara policy ceiling</dt><dd>{state ? value(state.ceiling) : `${Math.round(cap * 100)}%`} <small>{state ? 'u' : ''}</small></dd></div>
       <div><dt>Credited</dt><dd className={delivered ? 'warm' : ''}>{value(delivered)} <small>{delivered !== null ? 'u' : ''}</small></dd></div>
     </dl>
     {!controlledState && <div className="flow-tabs" aria-label="Capital history checkpoints">{checkpoints.map((checkpoint: Checkpoint) =>

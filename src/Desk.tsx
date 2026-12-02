@@ -148,19 +148,19 @@ export function AllocationDesk({ address, config, state, online, onSettled }: { 
   }
 
   return <section className="desk surface" aria-labelledby="desk-title">
-    <div className="section-label">Allocation desk</div>
-    <h2 id="desk-title">Request a release.</h2>
-    <p>Only the authorized facility wallet can commit funds. Releases follow the finalized ceiling and fixed allowlist.</p>
-    {online && <div className="wallet-row">
-      <label>Wallet provider<select value={providerId} disabled={busy} onChange={event => {
-        setProviderId(event.target.value); setWallet(null); setReview(null);
-      }}><option value="">{wallets.length ? 'Choose a provider' : 'No wallet detected'}</option>
-        {wallets.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-      </select></label>
-      <button type="button" className="button secondary" disabled={!provider || busy} onClick={connectWallet}>{wallet ? 'Reauthorize' : 'Connect wallet'}</button>
-    </div>}
+    <div className="desk-header">
+      <h2 id="desk-title">Request allocation</h2>
+      {online && <div className="wallet-row">
+        <label>Wallet provider<select value={providerId} disabled={busy} onChange={event => {
+          setProviderId(event.target.value); setWallet(null); setReview(null);
+        }}><option value="">{wallets.length ? 'Choose a provider' : 'No wallet detected'}</option>
+          {wallets.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+        </select></label>
+        <button type="button" className="button secondary" disabled={!provider || busy} onClick={connectWallet}>{wallet ? 'Reauthorize' : 'Connect wallet'}</button>
+      </div>}
+    </div>
     {wallet && <p className="mono quiet">{short(wallet.account)} · {wallet.chain === CHAIN_ID ? 'Hosted Studionet' : `Chain ${wallet.chain}`}</p>}
-    {!online && <p className="inline-note">Live facility unavailable. Allocation controls are offline.</p>}
+    {!online && <p className="inline-note">Allocation requires live facility data.</p>}
     {allowed && !formReady && <p className="inline-note">{state.restriction ? 'Guardian restriction active. New releases are paused.' : `Available capacity is ${units(available)} units.`}</p>}
     {formReady && <div className="desk-form">
       <label>Allowlisted recipient<select value={recipient} disabled={busy || Boolean(pendingUnresolved)} onChange={event => { setRecipient(event.target.value as Hex); setReview(null); }}>

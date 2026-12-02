@@ -16,17 +16,17 @@ const casebook = [
   { id: 'apr20', action: 'locked', title: 'Containment', date: '20 Apr 2026', tier: 'Locked', cap: '0%',
     text: 'Emergency restrictions were in effect while the bridge backing deficit remained unresolved.' },
   { id: 'may14', action: 'limited', title: 'First refill', date: '14 May 2026', tier: 'Limited', cap: '25%',
-    text: 'A verified first transfer showed material progress. The facility releases only a quarter of its policy principal at this stage.' },
+    text: 'The first verified refill showed partial remediation.' },
   { id: 'may27', action: 'restored', title: 'Operational recovery', date: '27 May 2026', tier: 'Restored', cap: '100%',
     text: 'Operational closure, the matching refill, and Ethereum Core WETH changes jointly support restoration within this scope.' },
   { id: 'may27-review', action: 'ambiguous', title: 'Conflicting evidence', date: '27 May 2026', tier: 'Review', cap: 'No increase',
     text: 'The executed chain events are the same as in the restored packet. The operator statement describes a different transfer, leaving closure unsupported.' },
 ] as const;
 const scenario = [
-  { id: 'limited-delivery', title: 'First release', detail: '10 units out after the first verified refill.' },
-  { id: 'over-cap', title: 'Over-cap request', detail: 'A 16-unit request with 15 units of capacity remaining.' },
-  { id: 'restored-delivery', title: 'Second release', detail: '20 more units after restoration was established.' },
-  { id: 'downgrade', title: 'Guardian downgrade', detail: 'A lower ceiling after funds have already left.' },
+  { id: 'limited-delivery', title: 'First release', detail: '10-unit allocation' },
+  { id: 'over-cap', title: 'Over-cap request', detail: '16 requested · 15 available' },
+  { id: 'restored-delivery', title: 'Second release', detail: '20-unit allocation' },
+  { id: 'downgrade', title: 'Guardian downgrade', detail: '25-unit ceiling · 30 committed' },
 ] as const;
 type Case = typeof casebook[number];
 type Item = { id: string; kind: string; title: string; url: string; published: number; revision: string; body: string };
@@ -54,7 +54,7 @@ function Footer({ archive }: { archive?: Verification }) {
   const source = archive?.sourceRevision ? `https://github.com/${REPOSITORY}/blob/${archive.sourceRevision}/contracts/sluvara.py`
     : `https://github.com/${REPOSITORY}`;
   return <footer className="site-footer shell">
-    <div><Brand /><p>Capital returns with consensus.</p></div>
+    <Brand />
     <div className="footer-links"><a href="/verify">How to verify</a><a href={source}>Contract source</a><a href="/historical/index.json">Evidence manifest</a></div>
     <p className="footer-scope">Historical DeFi replay · Simulated GEN · No Aave integration</p>
   </footer>;
@@ -66,30 +66,38 @@ function EvidencePill({ step, empty = 'Awaiting finalized record' }: { step?: St
   return <span className={`evidence-pill ${step?.final && step.successful ? 'ready' : ''}`}>{label}</span>;
 }
 
-function PageIntro({ kicker, title, text }: { kicker: string; title: string; text: string }) {
-  return <div className="page-intro"><p className="section-label">{kicker}</p><h1>{title}</h1><p className="lede">{text}</p></div>;
+function PageIntro({ title, text }: { title: string; text?: string }) {
+  return <div className="page-intro"><h1>{title}</h1>{text && <p className="lede">{text}</p>}</div>;
 }
 
-function Overview({ steps, contract }: { steps: StepRecord[]; contract?: string | null }) {
+function Overview({ steps, state }: { steps: StepRecord[]; state?: FacilityState }) {
+  const restricted = state?.restriction || state?.review_required;
   return <main id="main" className="shell">
     <section className="hero">
       <div className="hero-copy">
-        <p className="section-label"><span className="label-line" /> Evidence-driven capital recovery</p>
         <h1>Capital returns<br />with <em>consensus.</em></h1>
-        <p className="lede">Recovery evidence determines how much restricted capital can be released. Sluvara turns that decision into a spending limit anyone can verify.</p>
+        <p className="lede">Sluvara turns verified recovery evidence into a spending limit for restricted capital.</p>
         <div className="actions"><a className="button primary" href="/facility">Open facility</a><a className="button secondary" href="/recovery">Explore the recovery</a></div>
-        <div className="hero-context"><span>Replay scope</span><strong>Kelp rsETH / Aave V3 Ethereum Core WETH</strong></div>
+        <p className="hero-context">Historical replay · Kelp rsETH / Aave V3 Ethereum Core WETH</p>
       </div>
-      <div className="hero-visual"><CapitalFlow steps={steps} /><p className="figure-note">1 unit = 0.0000001 simulated GEN.{contract ? ' Checkpoints use archived finalized execution.' : ' Verified facility balances appear after execution.'}</p></div>
+      <div className="hero-visual">
+        <CapitalFlow steps={steps} />
+        <div className="figure-note flow-note">
+          <span>1 unit = 0.0000001 simulated GEN.</span>
+          {restricted && <a href="/facility">Latest recorded state · Restricted</a>}
+        </div>
+      </div>
     </section>
-    <section className="stages-band" aria-label="Recovery policy stages">
-      {casebook.slice(0, 3).map(item => <a href={`/recovery#${item.id}`} className={`stage-band-item stage-${item.tier.toLowerCase()}`} key={item.id}>
-        <div><span>{item.tier}</span><strong>{item.title}</strong></div><span className="stage-percent">{item.cap}</span>
-      </a>)}
+    <section aria-labelledby="policy-ceilings">
+      <h2 className="section-label policy-label" id="policy-ceilings">Sluvara policy ceilings</h2>
+      <div className="stages-band">
+        {casebook.slice(0, 3).map(item => <a href={`/recovery#${item.id}`} className={`stage-band-item stage-${item.tier.toLowerCase()}`} key={item.id}>
+          <div><span>{item.tier}</span><strong>{item.title}</strong></div><span className="stage-percent">{item.cap}</span>
+        </a>)}
+      </div>
     </section>
     <section className="home-activity">
-      <div className="section-intro"><p className="section-label">Execution record</p><h2>Follow the release.</h2>
-        <p>Inspect approved payments, rejected requests, and how a reduced ceiling treats capital already committed.</p></div>
+      <h2>Execution history</h2>
       <div className="scenario-list">
         {scenario.map(item => <a href={`/activity#${item.id}`} className="scenario-row" key={item.id}>
           <div><strong>{item.title}</strong><span>{item.detail}</span></div>
@@ -129,19 +137,20 @@ function Recovery({ steps }: { steps: StepRecord[] }) {
   }, [selected]);
   const step = steps.find(item => item.id === selected.action && item.final);
   return <main id="main" className="shell secondary-page">
-    <PageIntro kicker="Historical replay · April–May 2026" title="The path to recovery."
-      text="Each checkpoint uses evidence published by its cutoff. The replay applies Sluvara policy to the Kelp bridge and Aave V3 Ethereum Core WETH scope." />
+    <PageIntro title="Recovery timeline" text="April–May 2026 replay of Kelp rsETH and Aave V3 Ethereum Core WETH." />
     <div className="recovery-grid">
       <nav aria-label="Recovery checkpoints" className="timeline">
         {casebook.map(item => <a href={`#${item.id}`} key={item.id} aria-current={item.id === selected.id ? 'step' : undefined}>
-          <span className="timeline-dot" /><div><time>{item.date}</time><strong>{item.title}</strong><span>{item.tier} · {item.cap}</span></div>
+          <span className="timeline-dot" /><div><time>{item.date}</time><strong>{item.title}</strong><span>{item.tier}</span></div>
         </a>)}
       </nav>
       <article className="surface checkpoint">
         <div className="panel-top"><p className="section-label">{selected.date}</p><EvidencePill step={step} /></div>
         <h2>{selected.title}</h2><p>{selected.text}</p>
-        <div className="checkpoint-result"><span>{step?.decision ? 'Policy ceiling' : 'Policy target'}</span><strong>{selected.cap}</strong>
-          <span>{step?.decision ? `Consensus outcome · ${step.decision.outcome}` : step?.status || 'Demonstration policy'}</span></div>
+        <div className="checkpoint-result"><span>{step?.decision ? 'Sluvara policy ceiling' : 'Sluvara policy target'}</span><strong>{selected.cap}</strong>
+          <span>{step?.decision ? `Historical outcome · ${step.decision.outcome}` : step?.status || 'Demonstration policy'}</span>
+          {selected.id === 'may27' && <a href="/facility">View facility state</a>}
+        </div>
         {step?.decision && <dl className="findings">{Object.entries(step.decision.findings).map(([key, [value, anchor]]) =>
           <div key={key}><dt>{key.replaceAll('_', ' ')}</dt><dd>{value}{anchor && <small>{anchor}</small>}</dd></div>)}</dl>}
         {step?.parent && <div className="text-links"><a href={txLink(step.parent)}>{step.decision ? 'Finalized decision' : 'Review receipt'}</a><a href={`/verification/receipts/${step.id}.json`}>Raw record</a></div>}
@@ -183,22 +192,21 @@ function Facility({ archive }: { archive?: Verification }) {
   const pending = state ? BigInt(state.committed) - delivered : 0n;
   const stateLabel = status === 'online' ? 'Live finalized state' : 'Archived execution';
   return <main id="main" className="shell secondary-page">
-    <PageIntro kicker="Capital facility" title="The release ceiling."
-      text="The contract reserves capacity when a request is committed. Only a credited SEND and reconciled balances count as confirmed delivery." />
+    <PageIntro title="Capital facility" />
     <div className="facility-grid">
-      <CapitalFlow steps={archive?.steps || []} controlledState={state} label={state ? stateLabel : undefined} />
+      <CapitalFlow steps={archive?.steps || []} controlledState={state} label={state ? 'Facility state' : undefined} />
       <div className="surface balance-sheet">
         <div className="panel-top"><p className="section-label">Facility ledger</p><span className="small">{address ? (status === 'loading' ? 'Checking RPC…' : stateLabel) : 'Awaiting deployment'}</span></div>
         {state ? <dl>
           {[
-            ['Initial principal', state.principal], ['Contract balance', state.native_balance], ['Authorized ceiling', state.ceiling],
+            ['Initial principal', state.principal], ['Contract balance', state.native_balance], ['Sluvara policy ceiling', state.ceiling],
             ['Cumulative committed', state.committed], ['Confirmed delivery', delivered],
             ['Pending or unresolved', pending > 0n ? pending : 0n], ['Available capacity', state.available], ['Excess commitment', state.excess],
           ].map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{label(value)}</dd></div>)}
         </dl> : <p className="inline-note">Finalized ledger entries will appear here when the facility is funded.</p>}
         {address && <div className="text-links"><a href={addressLink(address)}>Contract explorer</a><button type="button" className="text-button" onClick={refresh} disabled={status === 'loading'}>Refresh live data</button></div>}
-        {status === 'archived' && address && <p className="quiet small">Studio is unavailable or may have reset. The ledger shows the captured run.</p>}
-        {state?.restriction && <p className="inline-note warning">Guardian restriction active. Earlier commitments count against the reduced ceiling.</p>}
+        {status === 'archived' && address && <p className="quiet small">Studio is unavailable or may have reset.</p>}
+        {state?.restriction && <p className="inline-note warning">Guardian restriction active · New allocations paused.</p>}
       </div>
     </div>
     {address && state && config && <Suspense fallback={<p role="status">Loading allocation controls…</p>}>
@@ -236,10 +244,9 @@ function Activity({ steps, checkedAt }: { steps: StepRecord[]; checkedAt?: strin
   }, []);
   useEffect(() => { if (current && steps.length) document.getElementById(current)?.scrollIntoView(); }, [current, steps.length]);
   return <main id="main" className="shell secondary-page">
-    <PageIntro kicker="Activity" title="Every movement, accounted for."
-      text="Finalized policy decisions, allocation commitments, and separately confirmed transfer records from the facility." />
-    <section className="activity-log surface" aria-label="Finalized activity">
-      <div className="panel-top"><p className="section-label">{steps.length ? 'Archived execution' : 'Execution record'}</p>
+    <PageIntro title="Transaction activity" />
+    <section className="activity-log surface" aria-labelledby="execution-history">
+      <div className="panel-top"><h2 id="execution-history">Execution history</h2>
         <div className="text-links"><a href="/verification/index.json">Verification index</a>
           {checkedAt && <a href="/verification/reconciliation.json" download>Download reconciliation</a>}</div></div>
       {steps.length === 0 ? <p className="inline-note">The facility has no published finalized transactions yet.</p>
@@ -253,8 +260,7 @@ function Activity({ steps, checkedAt }: { steps: StepRecord[]; checkedAt?: strin
 
 function Verify({ archive }: { archive?: Verification }) {
   return <main id="main" className="shell secondary-page verify-page">
-    <PageIntro kicker="Wallet-free verification" title="Verify the release."
-      text="Inspect the same evidence and transfers the facility used. The replay evaluates historical remediation within a specified scope." />
+    <PageIntro title="Verify the release." text="Review the evidence and transfers without connecting a wallet." />
     <div className="verify-grid">
       <article className="surface verify-card"><h2>1. Read the evidence</h2><p>Open the three historical checkpoints. Each packet has a source list, a cutoff, and a SHA-256 fingerprint.</p><a href="/recovery">Open recovery timeline</a></article>
       <article className="surface verify-card"><h2>2. Follow both transfers</h2><p>Check each successful allocation, then follow its separate SEND. Match the sender, recipient, value, and credit flag.</p><div className="text-links"><a href="/activity#limited-delivery">First payment</a><a href="/activity#restored-delivery">Second payment</a></div></article>
@@ -271,12 +277,12 @@ function App() {
   const [error, setError] = useState(false);
   useEffect(() => { void loadArchive().then(setArchive).catch(() => setError(true)); }, []);
   const steps = archive ? [...archive.steps.slice(0, 2), ...(archive.attempts || []), ...archive.steps.slice(2)] : [];
-  const body = route === '/' ? <Overview steps={steps} contract={archive?.contract} />
+  const body = route === '/' ? <Overview steps={steps} state={archive?.state} />
     : route === '/recovery' ? <Recovery steps={steps} />
     : route === '/facility' ? <Facility archive={archive} />
     : route === '/activity' ? <Activity steps={steps} checkedAt={archive?.checkedAt} />
     : route === '/verify' ? <Verify archive={archive} />
-    : <main id="main" className="shell secondary-page"><PageIntro kicker="Sluvara" title="Page unavailable." text="Open the overview to find the facility, recovery timeline, and activity." /><a href="/" className="button primary">Return to overview</a></main>;
+    : <main id="main" className="shell secondary-page"><PageIntro title="Page unavailable." /><a href="/" className="button primary">Return to overview</a></main>;
   return <><a className="skip-link" href="#main">Skip to main content</a><Header path={route} />
     {error && <p role="alert" className="shell inline-note">The verification archive is unavailable. Reload the page to check again.</p>}
     {archive?.runStatus === 'paused' && <div className="shell"><p className="inline-note warning">The demonstration paused after an undetermined review. <a href="/activity#limited">Inspect the receipt.</a></p></div>}

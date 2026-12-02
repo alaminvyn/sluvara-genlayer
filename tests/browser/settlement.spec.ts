@@ -13,7 +13,7 @@ test('wallet-free archive shows both credits and the post-downgrade ledger', asy
   const ledger = page.locator('.balance-sheet');
   await expect(ledger.getByText('Archived execution', { exact: true })).toBeVisible();
   for (const [key, value] of [
-    ['Initial principal', '100 u'], ['Contract balance', '70 u'], ['Authorized ceiling', '25 u'],
+    ['Initial principal', '100 u'], ['Contract balance', '70 u'], ['Sluvara policy ceiling', '25 u'],
     ['Cumulative committed', '30 u'], ['Confirmed delivery', '30 u'], ['Available capacity', '0 u'],
     ['Pending or unresolved', '0 u'], ['Excess commitment', '5 u'],
   ]) {
@@ -47,7 +47,7 @@ test('an undetermined review shows no policy decision or delivery', async ({ pag
   await expect(page.locator('#limited').getByText('Finalized without consensus')).toBeVisible();
   await expect(page.getByText('Confirmed delivery')).toHaveCount(0);
   await page.goto('/recovery#may14');
-  await expect(page.getByText('Policy target')).toBeVisible();
+  await expect(page.getByText('Sluvara policy target')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Review receipt' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Finalized decision' })).toHaveCount(0);
   await page.goto('/facility');
