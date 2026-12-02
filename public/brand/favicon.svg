@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 112 112">
-  <style>.ink{fill:#28213C}@media(prefers-color-scheme:dark){.ink{fill:#F4F2F8}}</style>
-  <g transform="translate(-2 5.5)">
-    <path class="ink" d="M34 39 L56 39 73 22 99 22 87 34 78 34 61 51 34 51 Z"/>
-    <path fill="#8265E5" d="M25 61 L60 61 78 43 107 43 95 55 83 55 65 73 25 73 Z"/>
-    <path class="ink" d="M17 83 L63 83 82 64 99 64 87 76 68 95 17 95 Z"/>
-    <path fill="#F46D47" d="M105 64 L115 64 103 76 93 76 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <g fill="none" stroke-linecap="round" stroke-width="16">
+    <path stroke="#8265E5" d="M64 43v-6a20 20 0 0 1 20-20h17M64 85v6a20 20 0 0 1-20 20H27M14 64h33"/>
+    <path stroke="#F46D47" d="M81 64h33"/>
   </g>
 </svg>
