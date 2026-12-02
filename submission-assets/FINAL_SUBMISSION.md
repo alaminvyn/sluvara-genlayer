@@ -4,7 +4,7 @@
 
 Project name **Sluvara**
 
-Portal logo [project-logo.png](project-logo.png) · 1024 × 1024 · transparent RGBA PNG · 14,930 bytes. The violet gate and coral release stroke appear in the [original SVG](../public/brand/logo.svg) and on the [social share card](https://sluvara.vercel.app/brand/social.png).
+Upload [portal-logo.png](portal-logo.png) to the submission portal. The 1024 × 1024 PNG centers the Sluvara mark on solid soft ivory (`#F3F2F7`) and is 10,974 bytes. [Original SVG](../public/brand/logo.svg) · [Social share card](https://sluvara.vercel.app/brand/social.png)
 
 Recommended tags **DeFi** (primary) and **AI** or **Intelligent Contracts** (secondary), subject to the portal’s available tags.
 
