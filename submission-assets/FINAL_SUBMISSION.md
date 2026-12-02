@@ -4,7 +4,7 @@
 
 Project name **Sluvara**
 
-Portal logo [project-logo.png](project-logo.png) · 1024 × 1024 · RGBA PNG with transparent margins · 7,206 bytes · byte-identical to the deployed brand PNG
+Portal logo [project-logo.png](project-logo.png) · 1024 × 1024 · transparent RGBA PNG · 14,930 bytes. The violet gate and coral release stroke appear in the [original SVG](../public/brand/logo.svg) and on the [social share card](https://sluvara.vercel.app/brand/social.png).
 
 Recommended tags **DeFi** (primary) and **AI** or **Intelligent Contracts** (secondary), subject to the portal’s available tags.
 
@@ -29,7 +29,7 @@ The replay reaches LOCKED, LIMITED, and RESTORED. A 10-unit and a 20-unit alloca
 ## Publication records
 
 - [Public site](https://sluvara.vercel.app/) · [Wallet-free verification](https://sluvara.vercel.app/verify)
-- [Production frontend revision](https://github.com/alaminvyn/sluvara-genlayer/tree/53b011d08056fa249518503f6e72599051257305) · [Deployment verification](../docs/DEPLOYMENT.md#production-release)
+- [Production frontend revision](https://github.com/alaminvyn/sluvara-genlayer/tree/3ec74aca29d5d8064fdeca5e0f2b1fbafd38d809) · [Deployment verification](../docs/DEPLOYMENT.md#production-release)
 - [Public source repository](https://github.com/alaminvyn/sluvara-genlayer)
 - [Deployed V3 source revision](https://github.com/alaminvyn/sluvara-genlayer/blob/1cb25c2e80e40778efd41fcb8748b67890f38db3/contracts/sluvara.py)
 - [Verified facility explorer](https://explorer-studio.genlayer.com/address/0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68)

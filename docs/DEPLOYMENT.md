@@ -9,13 +9,15 @@ The approved facility at [0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68](https://ex
 ## Production release
 
 - Website [sluvara.vercel.app](https://sluvara.vercel.app/)
-- Frontend Git revision [`53b011d08056fa249518503f6e72599051257305`](https://github.com/alaminvyn/sluvara-genlayer/tree/53b011d08056fa249518503f6e72599051257305)
-- Vercel project `alaminvyn/sluvara` on the Hobby plan. Production deployment `dpl_Fge5W2AcJKNuv8YPhDsYX532gyQ6` was built from a Git archive through Vercel Drop. [Deployment record](https://vercel.com/alaminvyn/sluvara/Fge5W2AcJKNuv8YPhDsYX532gyQ6)
-- ZIP SHA-256 `b9e985c328c84681d079308f2262843b1caeaa052692e05309e7f0999cf7baf6`.
+- Frontend Git revision [`3ec74aca29d5d8064fdeca5e0f2b1fbafd38d809`](https://github.com/alaminvyn/sluvara-genlayer/tree/3ec74aca29d5d8064fdeca5e0f2b1fbafd38d809)
+- Vercel project `alaminvyn/sluvara` on the Hobby plan. Production deployment `dpl_ChYCRKEuifzxF347ddqdsLRen6JM` was built from a Git archive through Vercel Drop. [Deployment record](https://vercel.com/alaminvyn/sluvara/ChYCRKEuifzxF347ddqdsLRen6JM)
+- ZIP SHA-256 `d7d21533f7aecfd795033c70f1e1deb7b79fd902f0b887408925a1f49d7a944a`.
 
 The GitHub repository and Vercel deployment are published separately. A GitHub push does not redeploy the Vercel project. Submit the reviewed Git archive for each production update.
 
-The five anonymous routes, both entry bundles, and the receipt archive matched the local release bytes. Production browser checks at 1440px and 390px verified navigation, layout, and the wallet-free archive, including an expanded delivery receipt. The local checks also covered 1920px, 768px, and 320px.
+The branding release was checked locally and in production at 1440px and 390px. The logo, favicon, transparent PNG, and social card matched the release bytes. The favicon was checked at 16px, 24px, 32px, and 38px.
+
+For the preceding UI release `53b011d`, the five anonymous routes, both entry bundles, and the receipt archive matched the local release bytes. Production browser checks at 1440px and 390px verified navigation, layout, and the wallet-free archive, including an expanded delivery receipt. Local checks also covered 1920px, 768px, and 320px. Its archive SHA-256 was `b9e985c328c84681d079308f2262843b1caeaa052692e05309e7f0999cf7baf6`. [UI release deployment](https://vercel.com/alaminvyn/sluvara/Fge5W2AcJKNuv8YPhDsYX532gyQ6)
 
 Initial release verification for `7b77b5fb8108bea1b21a070743037ccdb9eb3f3e` includes a live mobile ledger check and an archive check with Studio blocked. Vercel deployment `dpl_Ecj3ytK1PVNHeJH2kMfnwyu1n7eo` used ZIP SHA-256 `af50b4b989befb897319434f47d03d4da26f45d411b4ee200c921292f838419b`. [Initial verification](../evidence/production-v3/vercel-production-verification.json) · [Desktop capture](../artifacts/production-desktop.png) · [Mobile capture](../artifacts/production-mobile.png)
 
