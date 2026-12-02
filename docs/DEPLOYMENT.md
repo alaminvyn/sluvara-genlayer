@@ -9,13 +9,15 @@ The approved facility at [0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68](https://ex
 ## Production release
 
 - Website [sluvara.vercel.app](https://sluvara.vercel.app/)
-- Frontend Git revision [`7b77b5fb8108bea1b21a070743037ccdb9eb3f3e`](https://github.com/alaminvyn/sluvara-genlayer/tree/7b77b5fb8108bea1b21a070743037ccdb9eb3f3e)
-- Vercel project `alaminvyn/sluvara` on the Hobby plan. Deployment `dpl_Ecj3ytK1PVNHeJH2kMfnwyu1n7eo` was built from a Git archive through Vercel Drop.
-- ZIP SHA-256 `af50b4b989befb897319434f47d03d4da26f45d411b4ee200c921292f838419b`.
+- Frontend Git revision [`53b011d08056fa249518503f6e72599051257305`](https://github.com/alaminvyn/sluvara-genlayer/tree/53b011d08056fa249518503f6e72599051257305)
+- Vercel project `alaminvyn/sluvara` on the Hobby plan. Production deployment `dpl_Fge5W2AcJKNuv8YPhDsYX532gyQ6` was built from a Git archive through Vercel Drop. [Deployment record](https://vercel.com/alaminvyn/sluvara/Fge5W2AcJKNuv8YPhDsYX532gyQ6)
+- ZIP SHA-256 `b9e985c328c84681d079308f2262843b1caeaa052692e05309e7f0999cf7baf6`.
 
 The GitHub repository and Vercel deployment are published separately. A GitHub push does not redeploy the Vercel project. Submit the reviewed Git archive for each production update.
 
-The five anonymous routes, entry bundles, and the verified evidence files matched the local release bytes. The production browser checks covered the live mobile ledger and the archive when Studio was blocked. [Production verification](../evidence/production-v3/vercel-production-verification.json) · [Desktop capture](../artifacts/production-desktop.png) · [Mobile capture](../artifacts/production-mobile.png)
+The five anonymous routes, both entry bundles, and the receipt archive matched the local release bytes. Production browser checks at 1440px and 390px verified navigation, layout, and the wallet-free archive, including an expanded delivery receipt. The local checks also covered 1920px, 768px, and 320px.
+
+Initial release verification for `7b77b5fb8108bea1b21a070743037ccdb9eb3f3e` includes a live mobile ledger check and an archive check with Studio blocked. Vercel deployment `dpl_Ecj3ytK1PVNHeJH2kMfnwyu1n7eo` used ZIP SHA-256 `af50b4b989befb897319434f47d03d4da26f45d411b4ee200c921292f838419b`. [Initial verification](../evidence/production-v3/vercel-production-verification.json) · [Desktop capture](../artifacts/production-desktop.png) · [Mobile capture](../artifacts/production-mobile.png)
 
 The site builds with Node 24, pnpm 11.25.0, and the lockfile. Vercel serves the `dist` output and rewrites application routes while preserving the static evidence and brand paths in `vercel.json`.
 

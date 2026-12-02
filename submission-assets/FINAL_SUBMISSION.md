@@ -29,7 +29,7 @@ The replay reaches LOCKED, LIMITED, and RESTORED. A 10-unit and a 20-unit alloca
 ## Publication records
 
 - [Public site](https://sluvara.vercel.app/) · [Wallet-free verification](https://sluvara.vercel.app/verify)
-- [Production frontend revision](https://github.com/alaminvyn/sluvara-genlayer/tree/7b77b5fb8108bea1b21a070743037ccdb9eb3f3e)
+- [Production frontend revision](https://github.com/alaminvyn/sluvara-genlayer/tree/53b011d08056fa249518503f6e72599051257305) · [Deployment verification](../docs/DEPLOYMENT.md#production-release)
 - [Public source repository](https://github.com/alaminvyn/sluvara-genlayer)
 - [Deployed V3 source revision](https://github.com/alaminvyn/sluvara-genlayer/blob/1cb25c2e80e40778efd41fcb8748b67890f38db3/contracts/sluvara.py)
 - [Verified facility explorer](https://explorer-studio.genlayer.com/address/0x33238DFd8c352FefcE16574dE96Fa61fa7CC0c68)
